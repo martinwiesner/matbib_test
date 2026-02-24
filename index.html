@@ -2,8 +2,8 @@
 <html lang="de">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Material-Karte – CSV vollständig</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Material-Karte – Formular (CSV-basiert)</title>
   <style>
     :root{
       --bg:#0b0f14;
@@ -16,9 +16,10 @@
       --accent:#9ae6b4;
       --accent2:#f6ad55;
       --shadow:0 18px 40px rgba(0,0,0,.40);
-      --radius:18px;
-      --radius2:26px;
+      --r:18px;
+      --r2:26px;
       --max:1180px;
+      --field:#0f1620;
     }
     *{box-sizing:border-box}
     html,body{height:100%}
@@ -32,38 +33,17 @@
         radial-gradient(800px 600px at 50% 100%, rgba(255,255,255,.06), transparent 60%),
         var(--bg);
     }
-    a{color:inherit; text-decoration:none}
-    a:hover{text-decoration:underline}
-    code{font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace; font-size:.95em}
     .wrap{max-width:var(--max); margin:0 auto; padding:26px 18px 70px;}
     .card{
       background: linear-gradient(180deg, rgba(255,255,255,.07), rgba(255,255,255,.05));
       border:1px solid var(--border);
-      border-radius: var(--radius);
+      border-radius: var(--r);
       box-shadow: var(--shadow);
       overflow:hidden;
     }
     .pad{padding:16px}
-    .chip{
-      display:inline-flex; align-items:center; gap:8px;
-      padding:6px 10px;
-      border-radius:999px;
-      border:1px solid var(--border);
-      background: rgba(255,255,255,.06);
-      color: var(--muted);
-      font-size: 12px;
-      letter-spacing: .2px;
-    }
-    .dot{width:8px; height:8px; border-radius:50%;}
-    .dot.a{background:var(--accent)}
-    .dot.b{background:var(--accent2)}
-    .h1{font-size: clamp(26px, 4vw, 44px); line-height:1.08; margin:10px 0 10px;}
-    .h2{font-size: 16px; margin:0; letter-spacing:.2px;}
-    .p{color:var(--muted); line-height:1.6; margin:0}
-    .muted{color:var(--muted2)}
-    .divider{height:1px; background:var(--border); margin:14px 0;}
     .hero{
-      border-radius: var(--radius2);
+      border-radius: var(--r2);
       position:relative;
       overflow:hidden;
       border:1px solid var(--border);
@@ -82,8 +62,25 @@
         linear-gradient(180deg, rgba(11,15,20,.10), rgba(11,15,20,.70));
       pointer-events:none;
     }
-    .hero .content{position:relative; padding:20px 20px 18px; max-width:720px;}
-    .layout{display:grid; grid-template-columns: 280px 1fr; gap:18px; margin-top:18px;}
+    .hero .content{position:relative; padding:20px 20px 18px; max-width:760px;}
+    .chip{
+      display:inline-flex; align-items:center; gap:8px;
+      padding:6px 10px;
+      border-radius:999px;
+      border:1px solid var(--border);
+      background: rgba(255,255,255,.06);
+      color: var(--muted);
+      font-size: 12px;
+      letter-spacing: .2px;
+    }
+    .dot{width:8px; height:8px; border-radius:50%;}
+    .dot.a{background:var(--accent)}
+    .dot.b{background:var(--accent2)}
+    .h1{font-size: clamp(26px, 4vw, 44px); line-height:1.08; margin:10px 0 10px;}
+    .p{color:var(--muted); line-height:1.6; margin:0}
+    .divider{height:1px; background:var(--border); margin:14px 0;}
+
+    .layout{display:grid; grid-template-columns: 300px 1fr; gap:18px; margin-top:18px;}
     @media (max-width: 980px){ .layout{grid-template-columns: 1fr;} }
     .nav{position:sticky; top:14px; align-self:start;}
     @media (max-width: 980px){ .nav{position:relative; top:auto;} }
@@ -95,18 +92,83 @@
       background: rgba(255,255,255,.04);
       color: var(--muted);
       margin-bottom:8px;
+      text-decoration:none;
     }
     .nav a:hover{background: rgba(255,255,255,.06); color: var(--text);}
-    .section{margin-bottom:16px;}
-    .section-head{display:flex; align-items:center; justify-content:space-between; margin-bottom:10px; padding:0 2px;}
-    .top{font-size:12px; color:var(--muted2); padding:6px 10px; border-radius:999px; border:1px solid rgba(255,255,255,.08); background: rgba(255,255,255,.03);}
+
+    details.section{
+      border:1px solid rgba(255,255,255,.08);
+      border-radius: 16px;
+      background: rgba(255,255,255,.04);
+      overflow:hidden;
+      margin-bottom:14px;
+    }
+    summary.section-head{
+      list-style:none;
+      cursor:pointer;
+      padding:14px 14px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:10px;
+      user-select:none;
+    }
+    summary.section-head::-webkit-details-marker{display:none}
+    .sec-title{font-size:16px; letter-spacing:.2px}
+    .sec-hint{font-size:12px; color:var(--muted2)}
+    .sec-body{padding:0 14px 14px;}
     .cols{display:grid; grid-template-columns: 1fr 1fr; gap:12px;}
     @media (max-width: 980px){ .cols{grid-template-columns: 1fr;} }
-    .subhead{display:flex; justify-content:flex-start; margin-bottom:10px;}
-    .content{color:var(--muted); line-height:1.55; font-size:13px;}
-    .pre{white-space: pre-wrap;}
+
+    .fieldset{
+      border:1px solid rgba(255,255,255,.08);
+      background: rgba(255,255,255,.03);
+      border-radius: 14px;
+      padding:12px;
+    }
+    .legend{
+      display:flex; align-items:center; gap:8px;
+      font-size:12px; color:var(--muted2);
+      margin:0 0 10px;
+    }
+    .grid{
+      display:grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap:10px 12px;
+    }
+    .col-12{grid-column: span 12;}
+    .col-6{grid-column: span 6;}
+    .col-4{grid-column: span 4;}
+    @media (max-width: 720px){
+      .col-6,.col-4{grid-column:span 12;}
+    }
+
+    label.lbl{display:block; font-size:12px; color:var(--muted2); margin:0 0 6px;}
+    input[type="text"], input[type="number"], input[type="date"], input[type="url"], textarea, select{
+      width:100%;
+      padding:10px 10px;
+      border-radius: 12px;
+      border:1px solid rgba(255,255,255,.10);
+      background: rgba(15,22,32,.85);
+      color: var(--text);
+      outline:none;
+    }
+    textarea{min-height:92px; resize:vertical}
+    input::placeholder, textarea::placeholder{color: rgba(255,255,255,.35)}
+    .rowopts{display:flex; flex-wrap:wrap; gap:10px; padding:8px 0 0}
+    .opt{
+      display:inline-flex; align-items:center; gap:8px;
+      border:1px solid rgba(255,255,255,.10);
+      background: rgba(255,255,255,.03);
+      padding:8px 10px;
+      border-radius: 999px;
+      font-size:12px;
+      color: var(--muted);
+    }
+    .opt input{accent-color: var(--accent);}
+
     .footer{
-      margin-top:18px;
+      margin-top:14px;
       padding:14px 16px;
       border-radius: 16px;
       border:1px solid var(--border);
@@ -115,549 +177,856 @@
       font-size:12px;
       line-height:1.6;
     }
+    code{font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace; font-size:.95em}
+    .mini{font-size:12px; color:var(--muted2); line-height:1.6; margin:0}
   </style>
 </head>
 
 <body>
   <div class="wrap" id="top">
 
-    <section class="hero" aria-label="Materialkarte Header">
+    <!-- NOTE: Der Spaltenname in der ersten Zeile wird bewusst NICHT angezeigt. -->
+
+    <section class="hero" aria-label="Header">
       <div class="media" aria-hidden="true">
-        <!-- optional: Beispielmaterial Cover -->
-        <img src="Sould-Performance-Acoustic-Mats-Eelgrass-1150x1500px-04.jpg" alt="Beispielmaterial – Cover" />
-        <!-- optional: Textur -->
+        <!-- Beispielbild + Textur (optional, kann später durch Upload/URL ersetzt werden) -->
+        <img src="Sould-Performance-Acoustic-Mats-Eelgrass-1150x1500px-04.jpg" alt="Beispiel: Acoustic Mats Cover" />
         <img class="texture" src="Sould_Texture_Brown_600x1100_D-scaled.jpeg" alt="" />
       </div>
       <div class="content">
-        <span class="chip"><span class="dot a"></span>CSV → UI • vollständig (nichts ausgelassen)</span>
-        <h1 class="h1">Material-Karte (aus CSV)</h1>
+        <span class="chip"><span class="dot a"></span>Formular • CSV-konform • Controls passend gewählt</span>
+        <h1 class="h1">Material-Karte (Datenerfassung)</h1>
         <p class="p">
-          Die folgenden Bereiche sind <strong>1:1</strong> aus der CSV übernommen und als schicke Inline-HTML Seite dargestellt.
-          Inhalte bleiben inklusive Zeilenumbrüchen erhalten.
+          Alle Inhalte/Zeilen aus der CSV sind als Felder abgebildet (keine Auslassung). Wo Optionslisten erkennbar sind,
+          werden Checkboxen/Selects genutzt; sonst Textfelder/Textareas. Unbekannte Werte bleiben leer.
         </p>
         <div class="divider"></div>
-        <p class="p muted">
-          Quelle: <code>AP-3.1_Materialien für den Kreislauf-2.csv</code> (Titelzeile „Aufbau Material-Karte“ + Tabelle mit 2 Varianten)
+        <p class="mini">
+          Beispielhafte Vorbelegung: <strong>Søuld Acoustic Mats</strong> (so weit aus den vorliegenden Angaben möglich).
         </p>
       </div>
     </section>
 
     <div class="layout">
 
+      <!-- NAV -->
       <aside class="nav card pad" aria-label="Navigation">
         <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:10px;">
-          <div class="h2">Abschnitte</div>
-          <span class="chip" title="Quelle">AP-3.1…csv</span>
+          <div style="font-size:16px; letter-spacing:.2px;">Abschnitte</div>
+          <span class="chip" title="Hinweis">CSV-basiert</span>
         </div>
-
-        <a href="#sec-1">Cover-Image</a>
-        <a href="#sec-2">Basis-Informationen</a>
-        <a href="#sec-3">Material-Eigenschaften</a>
-        <a href="#sec-4">Nachhaltigkeits- und Kreislaufwerte</a>
-        <a href="#sec-5">Zertifizierungen / Standards</a>
-        <a href="#sec-6">Verwertungs-/ Entsorgungsempfehlungen</a>
-        <a href="#sec-7">Grenzen der Anwendung</a>
-        <a href="#sec-8">Wirtschaftliche Angaben</a>
-        <a href="#sec-9">Rechtliches und Dokumentation</a>
-        <a href="#sec-10">SPEZIFISCH FÜR TEAMS</a>
-        <a href="#sec-11">SPEZIFISCH FÜR USER</a>
-        <a href="#sec-12">Material Bestandteile</a>
-        <a href="#sec-13">Erforderliche Tools + Zeitbedarf</a>
-        <a href="#sec-14">Schritt für Schritt anleitung</a>
+        <a href="#cover">Cover-Image</a>
+        <a href="#basis">Basis-Informationen</a>
+        <a href="#eigenschaften">Material-Eigenschaften</a>
+        <a href="#nachhaltigkeit">Nachhaltigkeits- und Kreislaufwerte</a>
+        <a href="#zertifikate">Zertifizierungen / Standards</a>
+        <a href="#verwertung">Verwertungs-/ Entsorgungsempfehlungen</a>
+        <a href="#grenzen">Grenzen der Anwendung</a>
+        <a href="#wirtschaft">Wirtschaftliche Angaben</a>
+        <a href="#recht">Rechtliches und Dokumentation</a>
+        <a href="#teams">SPEZIFISCH FÜR TEAMS</a>
+        <a href="#user">SPEZIFISCH FÜR USER</a>
+        <a href="#bestandteile">Material Bestandteile</a>
+        <a href="#tools">Erforderliche Tools + Zeitbedarf</a>
+        <a href="#prozess">Schritt für Schritt anleitung</a>
       </aside>
 
       <main>
 
-        <!-- 1 -->
-        <section class="section" id="sec-1">
-          <div class="section-head">
-            <h2 class="h2">Cover-Image</h2>
-            <a class="top" href="#top">↑</a>
-          </div>
-          <div class="cols">
-            <article class="card pad">
-              <div class="subhead">
-                <span class="chip"><span class="dot a"></span>Variante 1 (MW)</span>
+        <!-- COVER -->
+        <details class="section" id="cover" open>
+          <summary class="section-head">
+            <div>
+              <div class="sec-title">Cover-Image</div>
+              <div class="sec-hint">MW + TD: Titel/Name, Kategorie/Materialkategorie, Menge, Standort/Location, Bild</div>
+            </div>
+            <span class="sec-hint">↕</span>
+          </summary>
+          <div class="sec-body">
+            <div class="cols">
+
+              <div class="fieldset">
+                <div class="legend"><span class="dot a"></span>Variante 1 (MW)</div>
+                <div class="grid">
+                  <div class="col-6">
+                    <label class="lbl">Kategorie (Material, Projekt)</label>
+                    <select>
+                      <option value="" selected>— auswählen —</option>
+                      <option>Material</option>
+                      <option>Projekt</option>
+                    </select>
+                  </div>
+                  <div class="col-6">
+                    <label class="lbl">Titel</label>
+                    <input type="text" value="Søuld Acoustic Mats" />
+                  </div>
+
+                  <div class="col-6">
+                    <label class="lbl">Menge (Stück, kg)</label>
+                    <input type="number" placeholder="" value="" />
+                  </div>
+                  <div class="col-6">
+                    <label class="lbl">Standort</label>
+                    <input type="text" placeholder="" value="" />
+                  </div>
+
+                  <div class="col-12">
+                    <label class="lbl">(Bild)</label>
+                    <input type="url" value="" placeholder="https://… (Bild-URL) oder Upload im Projekt" />
+                  </div>
+                </div>
               </div>
-              <div class="content pre">Kategorie (Material, Projekt)
-Titel
-Menge (Stück, kg) 
-Standort
-(Bild)</div>
-            </article>
-            <article class="card pad">
-              <div class="subhead">
-                <span class="chip"><span class="dot b"></span>Variante 3 (TD)</span>
+
+              <div class="fieldset">
+                <div class="legend"><span class="dot b"></span>Variante 3 (TD)</div>
+                <div class="grid">
+                  <div class="col-6">
+                    <label class="lbl">Name</label>
+                    <input type="text" value="Søuld Acoustic Mats" />
+                  </div>
+                  <div class="col-6">
+                    <label class="lbl">Materialkategorie</label>
+                    <input type="text" value="Akustik / Innenausbau" />
+                  </div>
+                </div>
               </div>
-              <div class="content pre">Name
-Materialkategorie</div>
-            </article>
-          </div>
-        </section>
 
-        <!-- 2 -->
-        <section class="section" id="sec-2">
-          <div class="section-head">
-            <h2 class="h2">Basis-Informationen</h2>
-            <a class="top" href="#top">↑</a>
+            </div>
           </div>
-          <div class="cols">
-            <article class="card pad">
-              <div class="subhead">
-                <span class="chip"><span class="dot a"></span>Variante 1 (MW)</span>
+        </details>
+
+        <!-- BASIS -->
+        <details class="section" id="basis" open>
+          <summary class="section-head">
+            <div>
+              <div class="sec-title">Basis-Informationen</div>
+              <div class="sec-hint">Identifikation, Klassifikation (Tags/Checkboxen), Beschreibung, Angebot, Standort, Zugehörigkeit + TD-Basisfelder</div>
+            </div>
+            <span class="sec-hint">↕</span>
+          </summary>
+          <div class="sec-body">
+            <div class="cols">
+
+              <div class="fieldset">
+                <div class="legend"><span class="dot a"></span>Variante 1 (MW)</div>
+
+                <div class="grid">
+                  <!-- Identifikation -->
+                  <div class="col-12"><div class="mini">Identifikation</div></div>
+                  <div class="col-6">
+                    <label class="lbl">Identifier-Nr. (automatisch vergeben, UUID)</label>
+                    <input type="text" value="" placeholder="" />
+                  </div>
+                  <div class="col-6">
+                    <label class="lbl">Version</label>
+                    <input type="text" value="" placeholder="" />
+                  </div>
+                  <div class="col-6">
+                    <label class="lbl">Erstellungsdatum</label>
+                    <input type="date" value="" />
+                  </div>
+                  <div class="col-6">
+                    <label class="lbl">Letzte Aktualisierung</label>
+                    <input type="date" value="" />
+                  </div>
+
+                  <div class="col-12"><div class="divider"></div></div>
+
+                  <!-- Klassifikation -->
+                  <div class="col-12"><div class="mini">Klassifikation (als Tags BZW. CHECKBOXEN)</div></div>
+                  <div class="col-12">
+                    <label class="lbl">Kategorie</label>
+                    <div class="rowopts">
+                      <label class="opt"><input type="checkbox" checked /> Material</label>
+                      <label class="opt"><input type="checkbox" /> Materialangebot</label>
+                      <label class="opt"><input type="checkbox" /> Materialbedarf</label>
+                      <label class="opt"><input type="checkbox" /> Halbzeug Baustoff</label>
+                      <label class="opt"><input type="checkbox" /> Rohstoff</label>
+                      <label class="opt"><input type="checkbox" /> Projekt</label>
+                    </div>
+                  </div>
+
+                  <div class="col-12"><div class="divider"></div></div>
+
+                  <!-- Titel & Beschreibung -->
+                  <div class="col-12"><div class="mini">Titel &amp; Beschreibung</div></div>
+                  <div class="col-6">
+                    <label class="lbl">Titel</label>
+                    <input type="text" value="Søuld Acoustic Mats" />
+                  </div>
+                  <div class="col-6">
+                    <label class="lbl">Kurzbeschreibung</label>
+                    <input type="text" value="Akustikmatten aus Seegras (Eelgrass) für Wand/Decke." />
+                  </div>
+                  <div class="col-12">
+                    <label class="lbl">Ausführliche Beschreibung</label>
+                    <textarea placeholder="">Akustikabsorber-Matten für Innenräume. Natürliche Faseroptik, organische Haptik, geeignet für Wand- und Deckenflächen.</textarea>
+                  </div>
+                  <div class="col-12">
+                    <label class="lbl">Schlagwörter / Tags</label>
+                    <input type="text" value="Akustik, Innenausbau, Seegras, Naturfaser" />
+                  </div>
+
+                  <div class="col-12"><div class="divider"></div></div>
+
+                  <!-- optionales Materialangebot -->
+                  <div class="col-12"><div class="mini">optionales Materialangebot</div></div>
+                  <div class="col-4">
+                    <label class="lbl">Menge</label>
+                    <input type="number" value="" placeholder="" />
+                  </div>
+                  <div class="col-4">
+                    <label class="lbl">Einheit (kg, t, m³, Stück, kWh etc.)</label>
+                    <input type="text" value="" placeholder="" />
+                  </div>
+                  <div class="col-4">
+                    <label class="lbl">Mindestabnahmemenge</label>
+                    <input type="text" value="" placeholder="" />
+                  </div>
+
+                  <div class="col-6">
+                    <label class="lbl">Verfügbarkeit</label>
+                    <select>
+                      <option value="" selected>— auswählen —</option>
+                      <option>sofort</option>
+                      <option>ab Datum</option>
+                      <option>Zeitraum</option>
+                    </select>
+                  </div>
+                  <div class="col-6">
+                    <label class="lbl">Gegenwert (Tausch, Kostenlose Abgabe, Entleihe, Verhandlungsbasis, fixer Preis)</label>
+                    <select>
+                      <option value="" selected>— auswählen —</option>
+                      <option>Tausch</option>
+                      <option>Kostenlose Abgabe</option>
+                      <option>Entleihe</option>
+                      <option>Verhandlungsbasis</option>
+                      <option>fixer Preis</option>
+                    </select>
+                  </div>
+
+                  <div class="col-12"><div class="divider"></div></div>
+
+                  <!-- Standort -->
+                  <div class="col-12"><div class="mini">Standort</div></div>
+                  <div class="col-6"><label class="lbl">Adresse</label><input type="text" value="" placeholder="" /></div>
+                  <div class="col-6"><label class="lbl">PLZ</label><input type="text" value="" placeholder="" /></div>
+                  <div class="col-6"><label class="lbl">Stadt</label><input type="text" value="" placeholder="" /></div>
+                  <div class="col-6"><label class="lbl">Land</label><input type="text" value="" placeholder="" /></div>
+                  <div class="col-6"><label class="lbl">Geokoordinaten (Lat / Lng)</label><input type="text" value="" placeholder="z.B. 51.12, 12.13" /></div>
+                  <div class="col-6"><label class="lbl">Radius für Umkreissuche</label><input type="number" value="" placeholder="" /></div>
+                  <div class="col-12">
+                    <label class="lbl">Mobil / transportfähig (Ja/Nein)</label>
+                    <select>
+                      <option value="" selected>— auswählen —</option>
+                      <option>Ja</option>
+                      <option>Nein</option>
+                    </select>
+                  </div>
+
+                  <div class="col-12"><div class="divider"></div></div>
+
+                  <!-- Zugehörigkeit -->
+                  <div class="col-12"><div class="mini">Zugehörigkeit</div></div>
+                  <div class="col-4"><label class="lbl">Team (Relation)</label><input type="text" value="" placeholder="" /></div>
+                  <div class="col-4"><label class="lbl">Ansprechpartner (User)</label><input type="text" value="" placeholder="" /></div>
+                  <div class="col-4"><label class="lbl">Zugehöriges Projekt</label><input type="text" value="" placeholder="" /></div>
+                </div>
               </div>
-              <div class="content pre">Identifikation
-Identifier-Nr. (automatisch vergeben, UUID)
-Version
-Erstellungsdatum
-Letzte Aktualisierung
 
-Klassifikation (als Tags BZW. CHECKBOXEN)
-Kategorie
-Material 
-Materialangebot
-Materialbedarf
-Halbzeug Baustoff
-Rohstoff
-Projekt
-
-
-Titel & Beschreibung
-Titel
-Kurzbeschreibung
-Ausführliche Beschreibung
-Schlagwörter / Tags
-
-optionales Materialangebot
-Menge
-Einheit (kg, t, m³, Stück, kWh etc.)
-Mindestabnahmemenge
-Verfügbarkeit
-sofort
-ab Datum
-Zeitraum
-
-Gegenwert (Tausch, Kostenlose Abgabe, Entleihe, Verhandlungsbasis, fixer Preis)
-
-
-Standort
-Adresse
-PLZ
-Stadt
-Land
-Geokoordinaten (Lat / Lng)
-Radius für Umkreissuche
-Mobil / transportfähig (Ja/Nein)
-
-Zugehörigkeit
-Team (Relation)
-Ansprechpartner (User)
-Zugehöriges Projekt</div>
-            </article>
-            <article class="card pad">
-              <div class="subhead">
-                <span class="chip"><span class="dot b"></span>Variante 3 (TD)</span>
+              <div class="fieldset">
+                <div class="legend"><span class="dot b"></span>Variante 3 (TD)</div>
+                <div class="grid">
+                  <div class="col-12">
+                    <label class="lbl">Material-Typ</label>
+                    <input type="text" value="Akustikmatte" />
+                  </div>
+                  <div class="col-12">
+                    <label class="lbl">Zusammensetzung (bspw. Zellulose, Lignin, Silikat)</label>
+                    <textarea>Seegras (Eelgrass) + bi-component fibre (Binder)</textarea>
+                  </div>
+                  <div class="col-6">
+                    <label class="lbl">Menge</label>
+                    <input type="number" value="" placeholder="" />
+                  </div>
+                  <div class="col-6">
+                    <label class="lbl">Zustand</label>
+                    <select>
+                      <option value="" selected>— auswählen —</option>
+                      <option selected>neu</option>
+                      <option>gebraucht</option>
+                      <option>beschädigt</option>
+                      <option>geprüft</option>
+                    </select>
+                  </div>
+                  <div class="col-12">
+                    <label class="lbl">Location</label>
+                    <input type="text" value="" placeholder="" />
+                  </div>
+                </div>
               </div>
-              <div class="content pre">Material-Typ
-Zusammensetzung (bspw. Zellulose, Lignin, Silikat)
-Menge
-Zustand
-Location</div>
-            </article>
-          </div>
-        </section>
 
-        <!-- 3 -->
-        <section class="section" id="sec-3">
-          <div class="section-head">
-            <h2 class="h2">Material-Eigenschaften</h2>
-            <a class="top" href="#top">↑</a>
+            </div>
           </div>
-          <div class="cols">
-            <article class="card pad">
-              <div class="subhead">
-                <span class="chip"><span class="dot a"></span>Variante 1 (MW)</span>
-              </div>
-              <div class="content pre">Physikalische Eigenschaften
-Materialzusammensetzung
-Dichte
-Gewicht
-Abmessungen
-Zustand (neu, gebraucht, beschädigt, geprüft)
-Farbe
-Form
+        </details>
 
-Technische Eigenschaften
-Druckfestigkeit
-Zugfestigkeit
-Wärmeleitfähigkeit
-Brandschutzinfos
+        <!-- EIGENSCHAFTEN -->
+        <details class="section" id="eigenschaften" open>
+          <summary class="section-head">
+            <div>
+              <div class="sec-title">Material-Eigenschaften</div>
+              <div class="sec-hint">Physikalisch/Technisch/Chemisch/Herkunft + TD-Freifeld</div>
+            </div>
+            <span class="sec-hint">↕</span>
+          </summary>
+          <div class="sec-body">
+            <div class="cols">
 
-Chemische Eigenschaften
-Recyclinganteil (%)
-VOC-Werte
+              <div class="fieldset">
+                <div class="legend"><span class="dot a"></span>Variante 1 (MW)</div>
+                <div class="grid">
 
-Herkunft
-Primärquelle
-Sekundärquelle (Rückbau, Überschuss, Restposten)
-Baujahr (bei Bauteilen)
-Vorherige Nutzung</div>
-            </article>
-            <article class="card pad">
-              <div class="subhead">
-                <span class="chip"><span class="dot b"></span>Variante 3 (TD)</span>
-              </div>
-              <div class="content pre">materialspezifische physikalische/chemische Eigenschaften</div>
-            </article>
-          </div>
-        </section>
+                  <div class="col-12"><div class="mini">Physikalische Eigenschaften</div></div>
+                  <div class="col-6"><label class="lbl">Materialzusammensetzung</label><input type="text" value="Seegras (Eelgrass) + bi-component fibre (Binder)" /></div>
+                  <div class="col-6"><label class="lbl">Dichte</label><input type="text" value="ca. 120 kg/m³ (Acoustic Mats) / 137 kg/m³ (FR)" /></div>
+                  <div class="col-6"><label class="lbl">Gewicht</label><input type="text" value="" placeholder="" /></div>
+                  <div class="col-6"><label class="lbl">Abmessungen</label><input type="text" value="600 × 1100 mm" /></div>
+                  <div class="col-6">
+                    <label class="lbl">Zustand (neu, gebraucht, beschädigt, geprüft)</label>
+                    <select>
+                      <option value="" selected>— auswählen —</option>
+                      <option selected>neu</option>
+                      <option>gebraucht</option>
+                      <option>beschädigt</option>
+                      <option>geprüft</option>
+                    </select>
+                  </div>
+                  <div class="col-3"><label class="lbl">Farbe</label><input type="text" value="Naturbraun (faserig)" /></div>
+                  <div class="col-3"><label class="lbl">Form</label><input type="text" value="Platte/Matte" /></div>
 
-        <!-- 4 -->
-        <section class="section" id="sec-4">
-          <div class="section-head">
-            <h2 class="h2">Nachhaltigkeits- und Kreislaufwerte</h2>
-            <a class="top" href="#top">↑</a>
-          </div>
-          <div class="cols">
-            <article class="card pad">
-              <div class="subhead">
-                <span class="chip"><span class="dot a"></span>Variante 1 (MW)</span>
-              </div>
-              <div class="content pre">Ökobilanz
-GWP total (kg CO₂e)
-GWP für verschiedene Entsorgungsarten
+                  <div class="col-12"><div class="divider"></div></div>
 
+                  <div class="col-12"><div class="mini">Technische Eigenschaften</div></div>
+                  <div class="col-6"><label class="lbl">Druckfestigkeit</label><input type="text" value="" placeholder="" /></div>
+                  <div class="col-6"><label class="lbl">Zugfestigkeit</label><input type="text" value="" placeholder="" /></div>
+                  <div class="col-6"><label class="lbl">Wärmeleitfähigkeit</label><input type="text" value="" placeholder="" /></div>
+                  <div class="col-6"><label class="lbl">Brandschutzinfos</label><input type="text" value="FR-Variante verfügbar" /></div>
 
+                  <div class="col-12"><div class="divider"></div></div>
 
+                  <div class="col-12"><div class="mini">Chemische Eigenschaften</div></div>
+                  <div class="col-6"><label class="lbl">Recyclinganteil (%)</label><input type="text" value="" placeholder="" /></div>
+                  <div class="col-6"><label class="lbl">VOC-Werte</label><input type="text" value="" placeholder="" /></div>
 
-Kreislaufparameter
-Rezyklierbarkeit (%)
-Wiederverwendbarkeit
-Sortenreinheit</div>
-            </article>
-            <article class="card pad">
-              <div class="subhead">
-                <span class="chip"><span class="dot b"></span>Variante 3 (TD)</span>
-              </div>
-              <div class="content pre">Kreislauf-Score
-X CO₂ Emissionen eingespart
-Ressourcen-Effizienz
-LCA
-X Liter Wasser eingespart
-Biodiversität +12pt</div>
-            </article>
-          </div>
-        </section>
+                  <div class="col-12"><div class="divider"></div></div>
 
-        <!-- 5 -->
-        <section class="section" id="sec-5">
-          <div class="section-head">
-            <h2 class="h2">Zertifizierungen / Standards</h2>
-            <a class="top" href="#top">↑</a>
-          </div>
-          <div class="cols">
-            <article class="card pad">
-              <div class="subhead">
-                <span class="chip"><span class="dot a"></span>Variante 1 (MW)</span>
-              </div>
-              <div class="content pre">CE-Kennzeichnung
-DIN-Norm
-ISO-Norm
-Umweltproduktdeklaration (EPD)
-Cradle-to-Cradle
-FSC / PEFC
-DGNB-Relevanz
-Sonstige Zertifikate (Freitext)</div>
-            </article>
-            <article class="card pad">
-              <div class="subhead">
-                <span class="chip"><span class="dot b"></span>Variante 3 (TD)</span>
-              </div>
-              <div class="content pre">Zertifikate / Labels</div>
-            </article>
-          </div>
-        </section>
+                  <div class="col-12"><div class="mini">Herkunft</div></div>
+                  <div class="col-6"><label class="lbl">Primärquelle</label><input type="text" value="" placeholder="" /></div>
+                  <div class="col-6"><label class="lbl">Sekundärquelle (Rückbau, Überschuss, Restposten)</label><input type="text" value="" placeholder="" /></div>
+                  <div class="col-6"><label class="lbl">Baujahr (bei Bauteilen)</label><input type="text" value="" placeholder="" /></div>
+                  <div class="col-6"><label class="lbl">Vorherige Nutzung</label><input type="text" value="" placeholder="" /></div>
 
-        <!-- 6 -->
-        <section class="section" id="sec-6">
-          <div class="section-head">
-            <h2 class="h2">Verwertungs-/ Entsorgungsempfehlungen</h2>
-            <a class="top" href="#top">↑</a>
-          </div>
-          <div class="cols">
-            <article class="card pad">
-              <div class="subhead">
-                <span class="chip"><span class="dot a"></span>Variante 1 (MW)</span>
+                </div>
               </div>
-              <div class="content pre">Wiederverwendung empfohlen
-Upcycling-Möglichkeiten
-Recyclingweg
-Entsorgungsart
-Abfallschlüsselnummer
-Gefahrenhinweise</div>
-            </article>
-            <article class="card pad">
-              <div class="subhead">
-                <span class="chip"><span class="dot b"></span>Variante 3 (TD)</span>
-              </div>
-              <div class="content pre">Einsatzmöglichkeiten
-Vermeidung von Verschwendung
-Recycling / Wiederverwendung</div>
-            </article>
-          </div>
-        </section>
 
-        <!-- 7 -->
-        <section class="section" id="sec-7">
-          <div class="section-head">
-            <h2 class="h2">Grenzen der Anwendung</h2>
-            <a class="top" href="#top">↑</a>
-          </div>
-          <div class="cols">
-            <article class="card pad">
-              <div class="subhead">
-                <span class="chip"><span class="dot a"></span>Variante 1 (MW)</span>
+              <div class="fieldset">
+                <div class="legend"><span class="dot b"></span>Variante 3 (TD)</div>
+                <div class="grid">
+                  <div class="col-12">
+                    <label class="lbl">materialspezifische physikalische/chemische Eigenschaften</label>
+                    <textarea>Akustikabsorber, faserige Oberfläche (Naturmaterial). Dicke: 35–40 mm (je nach Variante). Dichte: 120–137 kg/m³.</textarea>
+                  </div>
+                </div>
               </div>
-              <div class="content pre">Einsatzgrenzen (Innen/Außen)
-Temperaturbereich
-Feuchteempfindlichkeit
-Mechanische Belastbarkeit
-Brandschutz</div>
-            </article>
-            <article class="card pad">
-              <div class="subhead">
-                <span class="chip"><span class="dot b"></span>Variante 3 (TD)</span>
-              </div>
-              <div class="content pre">Grenzen des Materials</div>
-            </article>
-          </div>
-        </section>
 
-        <!-- 8 -->
-        <section class="section" id="sec-8">
-          <div class="section-head">
-            <h2 class="h2">Wirtschaftliche Angaben</h2>
-            <a class="top" href="#top">↑</a>
+            </div>
           </div>
-          <div class="cols">
-            <article class="card pad">
-              <div class="subhead">
-                <span class="chip"><span class="dot a"></span>Variante 1 (MW)</span>
-              </div>
-              <div class="content pre">Preis
-Währung
-Preis pro Einheit
-Verhandelbar (Ja/Nein)
-Kostenlos / Spende
+        </details>
 
-Transaktionsoptionen
-Verkauf
-Vermietung
-Leasing
-Tausch
-Kooperation
+        <!-- NACHHALTIGKEIT -->
+        <details class="section" id="nachhaltigkeit" open>
+          <summary class="section-head">
+            <div>
+              <div class="sec-title">Nachhaltigkeits- und Kreislaufwerte</div>
+              <div class="sec-hint">Ökobilanz + Kreislaufparameter + TD-KPI Felder</div>
+            </div>
+            <span class="sec-hint">↕</span>
+          </summary>
+          <div class="sec-body">
+            <div class="cols">
 
-Logistik
-Selbstabholung
-Lieferung möglich
-Transportkosten
-Verpackungstyp</div>
-            </article>
-            <article class="card pad">
-              <div class="subhead">
-                <span class="chip"><span class="dot b"></span>Variante 3 (TD)</span>
-              </div>
-              <div class="content pre">Preis</div>
-            </article>
-          </div>
-        </section>
+              <div class="fieldset">
+                <div class="legend"><span class="dot a"></span>Variante 1 (MW)</div>
+                <div class="grid">
+                  <div class="col-12"><div class="mini">Ökobilanz</div></div>
+                  <div class="col-6"><label class="lbl">GWP total (kg CO₂e)</label><input type="text" value="≈ -0,364 (FR) / ≈ -0,747 (Non-FR) pro kg (A1–A3)" /></div>
+                  <div class="col-6"><label class="lbl">GWP für verschiedene Entsorgungsarten</label><input type="text" value="" placeholder="" /></div>
 
-        <!-- 9 -->
-        <section class="section" id="sec-9">
-          <div class="section-head">
-            <h2 class="h2">Rechtliches und Dokumentation</h2>
-            <a class="top" href="#top">↑</a>
-          </div>
-          <div class="cols">
-            <article class="card pad">
-              <div class="subhead">
-                <span class="chip"><span class="dot a"></span>Variante 1 (MW)</span>
-              </div>
-              <div class="content pre">Eigentumsnachweis
-Sicherheitsdatenblatt
-Prüfbericht
-Garantie
-Haftungsausschluss
-Lizenztyp (Open Material / Proprietär)</div>
-            </article>
-            <article class="card pad">
-              <div class="subhead">
-                <span class="chip"><span class="dot b"></span>Variante 3 (TD)</span>
-              </div>
-              <div class="content pre">Vorschriften und Normen
-Offene Dokumentation</div>
-            </article>
-          </div>
-        </section>
+                  <div class="col-12"><div class="divider"></div></div>
 
-        <!-- 10 -->
-        <section class="section" id="sec-10">
-          <div class="section-head">
-            <h2 class="h2">SPEZIFISCH FÜR TEAMS</h2>
-            <a class="top" href="#top">↑</a>
-          </div>
-          <div class="cols">
-            <article class="card pad">
-              <div class="subhead">
-                <span class="chip"><span class="dot a"></span>Variante 1 (MW)</span>
+                  <div class="col-12"><div class="mini">Kreislaufparameter</div></div>
+                  <div class="col-4"><label class="lbl">Rezyklierbarkeit (%)</label><input type="text" value="" placeholder="" /></div>
+                  <div class="col-4"><label class="lbl">Wiederverwendbarkeit</label><input type="text" value="" placeholder="" /></div>
+                  <div class="col-4"><label class="lbl">Sortenreinheit</label><input type="text" value="" placeholder="" /></div>
+                </div>
               </div>
-              <div class="content pre">Teamname
-Organisationstyp
-Unternehmen
-Initiative
-Kommune
-Privatperson
-Forschungseinrichtung
-Beschreibung
-Expertise-Felder
-Gründungsjahr
-Mitarbeiteranzahl
-Website
-Social Media
-Logo
-Standort
-Wirkungsradius
-Zugeordnete Materialien
-Zugeordnete Angebote
-Zugeordnete Bedarfe
-Zugeordnete User</div>
-            </article>
-            <article class="card pad">
-              <div class="subhead">
-                <span class="chip"><span class="dot b"></span>Variante 3 (TD)</span>
-              </div>
-              <div class="content pre">Team
-Kontakt</div>
-            </article>
-          </div>
-        </section>
 
-        <!-- 11 -->
-        <section class="section" id="sec-11">
-          <div class="section-head">
-            <h2 class="h2">SPEZIFISCH FÜR USER</h2>
-            <a class="top" href="#top">↑</a>
-          </div>
-          <div class="cols">
-            <article class="card pad">
-              <div class="subhead">
-                <span class="chip"><span class="dot a"></span>Variante 1 (MW)</span>
+              <div class="fieldset">
+                <div class="legend"><span class="dot b"></span>Variante 3 (TD)</div>
+                <div class="grid">
+                  <div class="col-6"><label class="lbl">Kreislauf-Score</label><input type="text" value="" placeholder="" /></div>
+                  <div class="col-6"><label class="lbl">X CO₂ Emissionen eingespart</label><input type="text" value="" placeholder="" /></div>
+                  <div class="col-6"><label class="lbl">Ressourcen-Effizienz</label><input type="text" value="" placeholder="" /></div>
+                  <div class="col-6"><label class="lbl">LCA</label><input type="text" value="EPD vorhanden (EN 15804)" /></div>
+                  <div class="col-6"><label class="lbl">X Liter Wasser eingespart</label><input type="text" value="" placeholder="" /></div>
+                  <div class="col-6"><label class="lbl">Biodiversität +12pt</label><input type="text" value="" placeholder="" /></div>
+                </div>
               </div>
-              <div class="content pre">Vorname
-Nachname
-Rolle
-Fachgebiet / Expertise
-Bio
-Profilbild
-E-Mail
-Telefon (optional)
-Zugehöriges Team
-Standort
-Sichtbarkeit</div>
-            </article>
-            <article class="card pad">
-              <div class="subhead">
-                <span class="chip"><span class="dot b"></span>Variante 3 (TD)</span>
-              </div>
-              <div class="content pre">Userprofil
-Experten</div>
-            </article>
-          </div>
-        </section>
 
-        <!-- 12 -->
-        <section class="section" id="sec-12">
-          <div class="section-head">
-            <h2 class="h2">Material Bestandteile</h2>
-            <a class="top" href="#top">↑</a>
+            </div>
           </div>
-          <div class="cols">
-            <article class="card pad">
-              <div class="subhead">
-                <span class="chip"><span class="dot a"></span>Variante 1 (MW)</span>
-              </div>
-              <div class="content pre">Welche Materialien sind enthalten
-z.B. 
-Glas
-Holz
-Metall
-Kunststoff
-Keramik
-Papier</div>
-            </article>
-            <article class="card pad">
-              <div class="subhead">
-                <span class="chip"><span class="dot b"></span>Variante 3 (TD)</span>
-              </div>
-              <div class="content pre">Materialbestandteile
-Materialmix</div>
-            </article>
-          </div>
-        </section>
+        </details>
 
-        <!-- 13 -->
-        <section class="section" id="sec-13">
-          <div class="section-head">
-            <h2 class="h2">Erforderliche Tools + Zeitbedarf</h2>
-            <a class="top" href="#top">↑</a>
-          </div>
-          <div class="cols">
-            <article class="card pad">
-              <div class="subhead">
-                <span class="chip"><span class="dot a"></span>Variante 1 (MW)</span>
-              </div>
-              <div class="content pre">Welche tools benötigt man um dieses material nachzubauen
-Welche Zeit und skills</div>
-            </article>
-            <article class="card pad">
-              <div class="subhead">
-                <span class="chip"><span class="dot b"></span>Variante 3 (TD)</span>
-              </div>
-              <div class="content pre">Benötigte Werkzeuge
-Zeitbedarf</div>
-            </article>
-          </div>
-        </section>
+        <!-- ZERTIFIKATE -->
+        <details class="section" id="zertifikate" open>
+          <summary class="section-head">
+            <div>
+              <div class="sec-title">Zertifizierungen / Standards</div>
+              <div class="sec-hint">MW-Liste + TD: Zertifikate/Labels</div>
+            </div>
+            <span class="sec-hint">↕</span>
+          </summary>
+          <div class="sec-body">
+            <div class="cols">
 
-        <!-- 14 -->
-        <section class="section" id="sec-14">
-          <div class="section-head">
-            <h2 class="h2">Schritt für Schritt anleitung</h2>
-            <a class="top" href="#top">↑</a>
-          </div>
-          <div class="cols">
-            <article class="card pad">
-              <div class="subhead">
-                <span class="chip"><span class="dot a"></span>Variante 1 (MW)</span>
+              <div class="fieldset">
+                <div class="legend"><span class="dot a"></span>Variante 1 (MW)</div>
+                <div class="grid">
+                  <div class="col-6"><label class="lbl">CE-Kennzeichnung</label><input type="text" value="" placeholder="" /></div>
+                  <div class="col-6"><label class="lbl">DIN-Norm</label><input type="text" value="" placeholder="" /></div>
+                  <div class="col-6"><label class="lbl">ISO-Norm</label><input type="text" value="" placeholder="" /></div>
+                  <div class="col-6"><label class="lbl">Umweltproduktdeklaration (EPD)</label><input type="text" value="Ja" /></div>
+                  <div class="col-6"><label class="lbl">Cradle-to-Cradle</label><input type="text" value="Cradle to Cradle Certified® Gold" /></div>
+                  <div class="col-6"><label class="lbl">FSC / PEFC</label><input type="text" value="" placeholder="" /></div>
+                  <div class="col-6"><label class="lbl">DGNB-Relevanz</label><input type="text" value="" placeholder="" /></div>
+                  <div class="col-6"><label class="lbl">Sonstige Zertifikate (Freitext)</label><input type="text" value="Material Health Certificate™ Platinum" /></div>
+                </div>
               </div>
-              <div class="content pre">Wie wird das Material hergestellt</div>
-            </article>
-            <article class="card pad">
-              <div class="subhead">
-                <span class="chip"><span class="dot b"></span>Variante 3 (TD)</span>
+
+              <div class="fieldset">
+                <div class="legend"><span class="dot b"></span>Variante 3 (TD)</div>
+                <div class="grid">
+                  <div class="col-12">
+                    <label class="lbl">Zertifikate / Labels</label>
+                    <textarea>Cradle to Cradle Certified® Gold; Material Health Certificate™ Platinum; EPD (EN 15804)</textarea>
+                  </div>
+                </div>
               </div>
-              <div class="content pre">Herstellungsprozess
-Do-it-yourself Anleitung</div>
-            </article>
+
+            </div>
           </div>
-        </section>
+        </details>
+
+        <!-- VERWERTUNG -->
+        <details class="section" id="verwertung" open>
+          <summary class="section-head">
+            <div>
+              <div class="sec-title">Verwertungs-/ Entsorgungsempfehlungen</div>
+              <div class="sec-hint">MW-Liste + TD-Einsatz/Vermeidung/Recycling</div>
+            </div>
+            <span class="sec-hint">↕</span>
+          </summary>
+          <div class="sec-body">
+            <div class="cols">
+
+              <div class="fieldset">
+                <div class="legend"><span class="dot a"></span>Variante 1 (MW)</div>
+                <div class="grid">
+                  <div class="col-6"><label class="lbl">Wiederverwendung empfohlen</label><input type="text" value="" placeholder="" /></div>
+                  <div class="col-6"><label class="lbl">Upcycling-Möglichkeiten</label><input type="text" value="" placeholder="" /></div>
+                  <div class="col-6"><label class="lbl">Recyclingweg</label><input type="text" value="" placeholder="" /></div>
+                  <div class="col-6"><label class="lbl">Entsorgungsart</label><input type="text" value="" placeholder="" /></div>
+                  <div class="col-6"><label class="lbl">Abfallschlüsselnummer</label><input type="text" value="" placeholder="" /></div>
+                  <div class="col-6"><label class="lbl">Gefahrenhinweise</label><input type="text" value="" placeholder="" /></div>
+                </div>
+              </div>
+
+              <div class="fieldset">
+                <div class="legend"><span class="dot b"></span>Variante 3 (TD)</div>
+                <div class="grid">
+                  <div class="col-12"><label class="lbl">Einsatzmöglichkeiten</label><textarea>Innenwand- und Deckenflächen als akustisch wirksame Oberfläche.</textarea></div>
+                  <div class="col-12"><label class="lbl">Vermeidung von Verschwendung</label><textarea placeholder=""></textarea></div>
+                  <div class="col-12"><label class="lbl">Recycling / Wiederverwendung</label><textarea placeholder=""></textarea></div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </details>
+
+        <!-- GRENZEN -->
+        <details class="section" id="grenzen" open>
+          <summary class="section-head">
+            <div>
+              <div class="sec-title">Grenzen der Anwendung</div>
+              <div class="sec-hint">MW-Einsatzgrenzen + TD-Feld</div>
+            </div>
+            <span class="sec-hint">↕</span>
+          </summary>
+          <div class="sec-body">
+            <div class="cols">
+              <div class="fieldset">
+                <div class="legend"><span class="dot a"></span>Variante 1 (MW)</div>
+                <div class="grid">
+                  <div class="col-6"><label class="lbl">Einsatzgrenzen (Innen/Außen)</label><input type="text" value="Innen" /></div>
+                  <div class="col-6"><label class="lbl">Temperaturbereich</label><input type="text" value="" placeholder="" /></div>
+                  <div class="col-6"><label class="lbl">Feuchteempfindlichkeit</label><input type="text" value="" placeholder="" /></div>
+                  <div class="col-6"><label class="lbl">Mechanische Belastbarkeit</label><input type="text" value="" placeholder="" /></div>
+                  <div class="col-12"><label class="lbl">Brandschutz</label><input type="text" value="FR-Variante verfügbar (Details offen)" /></div>
+                </div>
+              </div>
+
+              <div class="fieldset">
+                <div class="legend"><span class="dot b"></span>Variante 3 (TD)</div>
+                <div class="grid">
+                  <div class="col-12"><label class="lbl">Grenzen des Materials</label><textarea placeholder=""></textarea></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </details>
+
+        <!-- WIRTSCHAFT -->
+        <details class="section" id="wirtschaft" open>
+          <summary class="section-head">
+            <div>
+              <div class="sec-title">Wirtschaftliche Angaben</div>
+              <div class="sec-hint">Preis/Optionen/Logistik + TD: Preis</div>
+            </div>
+            <span class="sec-hint">↕</span>
+          </summary>
+          <div class="sec-body">
+            <div class="cols">
+              <div class="fieldset">
+                <div class="legend"><span class="dot a"></span>Variante 1 (MW)</div>
+                <div class="grid">
+                  <div class="col-4"><label class="lbl">Preis</label><input type="text" value="" placeholder="" /></div>
+                  <div class="col-4"><label class="lbl">Währung</label><input type="text" value="" placeholder="EUR" /></div>
+                  <div class="col-4"><label class="lbl">Preis pro Einheit</label><input type="text" value="" placeholder="" /></div>
+
+                  <div class="col-6">
+                    <label class="lbl">Verhandelbar (Ja/Nein)</label>
+                    <select>
+                      <option value="" selected>— auswählen —</option>
+                      <option>Ja</option>
+                      <option>Nein</option>
+                    </select>
+                  </div>
+                  <div class="col-6">
+                    <label class="lbl">Kostenlos / Spende</label>
+                    <select>
+                      <option value="" selected>— auswählen —</option>
+                      <option>Ja</option>
+                      <option>Nein</option>
+                    </select>
+                  </div>
+
+                  <div class="col-12"><div class="divider"></div></div>
+
+                  <div class="col-12"><div class="mini">Transaktionsoptionen</div></div>
+                  <div class="col-12">
+                    <div class="rowopts">
+                      <label class="opt"><input type="checkbox" /> Verkauf</label>
+                      <label class="opt"><input type="checkbox" /> Vermietung</label>
+                      <label class="opt"><input type="checkbox" /> Leasing</label>
+                      <label class="opt"><input type="checkbox" /> Tausch</label>
+                      <label class="opt"><input type="checkbox" /> Kooperation</label>
+                    </div>
+                  </div>
+
+                  <div class="col-12"><div class="divider"></div></div>
+
+                  <div class="col-12"><div class="mini">Logistik</div></div>
+                  <div class="col-6">
+                    <label class="lbl">Selbstabholung</label>
+                    <select>
+                      <option value="" selected>— auswählen —</option>
+                      <option>Ja</option>
+                      <option>Nein</option>
+                    </select>
+                  </div>
+                  <div class="col-6">
+                    <label class="lbl">Lieferung möglich</label>
+                    <select>
+                      <option value="" selected>— auswählen —</option>
+                      <option>Ja</option>
+                      <option>Nein</option>
+                    </select>
+                  </div>
+                  <div class="col-6"><label class="lbl">Transportkosten</label><input type="text" value="" placeholder="" /></div>
+                  <div class="col-6"><label class="lbl">Verpackungstyp</label><input type="text" value="" placeholder="" /></div>
+                </div>
+              </div>
+
+              <div class="fieldset">
+                <div class="legend"><span class="dot b"></span>Variante 3 (TD)</div>
+                <div class="grid">
+                  <div class="col-12"><label class="lbl">Preis</label><input type="text" value="" placeholder="" /></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </details>
+
+        <!-- RECHT -->
+        <details class="section" id="recht" open>
+          <summary class="section-head">
+            <div>
+              <div class="sec-title">Rechtliches und Dokumentation</div>
+              <div class="sec-hint">MW-Felder + TD: Vorschriften/Normen, Offene Doku</div>
+            </div>
+            <span class="sec-hint">↕</span>
+          </summary>
+          <div class="sec-body">
+            <div class="cols">
+              <div class="fieldset">
+                <div class="legend"><span class="dot a"></span>Variante 1 (MW)</div>
+                <div class="grid">
+                  <div class="col-6"><label class="lbl">Eigentumsnachweis</label><input type="text" value="" placeholder="" /></div>
+                  <div class="col-6"><label class="lbl">Sicherheitsdatenblatt</label><input type="text" value="" placeholder="" /></div>
+                  <div class="col-6"><label class="lbl">Prüfbericht</label><input type="text" value="" placeholder="" /></div>
+                  <div class="col-6"><label class="lbl">Garantie</label><input type="text" value="" placeholder="" /></div>
+                  <div class="col-6"><label class="lbl">Haftungsausschluss</label><input type="text" value="" placeholder="" /></div>
+                  <div class="col-6"><label class="lbl">Lizenztyp (Open Material / Proprietär)</label>
+                    <select>
+                      <option value="" selected>— auswählen —</option>
+                      <option>Open Material</option>
+                      <option>Proprietär</option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+
+              <div class="fieldset">
+                <div class="legend"><span class="dot b"></span>Variante 3 (TD)</div>
+                <div class="grid">
+                  <div class="col-12"><label class="lbl">Vorschriften und Normen</label><textarea placeholder=""></textarea></div>
+                  <div class="col-12"><label class="lbl">Offene Dokumentation</label><textarea placeholder=""></textarea></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </details>
+
+        <!-- TEAMS -->
+        <details class="section" id="teams" open>
+          <summary class="section-head">
+            <div>
+              <div class="sec-title">SPEZIFISCH FÜR TEAMS</div>
+              <div class="sec-hint">MW: Teamprofil + TD: Team/Kontakt</div>
+            </div>
+            <span class="sec-hint">↕</span>
+          </summary>
+          <div class="sec-body">
+            <div class="cols">
+              <div class="fieldset">
+                <div class="legend"><span class="dot a"></span>Variante 1 (MW)</div>
+                <div class="grid">
+                  <div class="col-6"><label class="lbl">Teamname</label><input type="text" value="" placeholder="" /></div>
+
+                  <div class="col-6">
+                    <label class="lbl">Organisationstyp</label>
+                    <div class="rowopts">
+                      <label class="opt"><input type="checkbox" /> Unternehmen</label>
+                      <label class="opt"><input type="checkbox" /> Initiative</label>
+                      <label class="opt"><input type="checkbox" /> Kommune</label>
+                      <label class="opt"><input type="checkbox" /> Privatperson</label>
+                      <label class="opt"><input type="checkbox" /> Forschungseinrichtung</label>
+                    </div>
+                  </div>
+
+                  <div class="col-12"><label class="lbl">Beschreibung</label><textarea placeholder=""></textarea></div>
+                  <div class="col-6"><label class="lbl">Expertise-Felder</label><input type="text" value="" placeholder="" /></div>
+                  <div class="col-3"><label class="lbl">Gründungsjahr</label><input type="number" value="" placeholder="" /></div>
+                  <div class="col-3"><label class="lbl">Mitarbeiteranzahl</label><input type="number" value="" placeholder="" /></div>
+                  <div class="col-6"><label class="lbl">Website</label><input type="url" value="" placeholder="https://…" /></div>
+                  <div class="col-6"><label class="lbl">Social Media</label><input type="text" value="" placeholder="" /></div>
+                  <div class="col-6"><label class="lbl">Logo</label><input type="url" value="" placeholder="https://… (Logo-URL)" /></div>
+                  <div class="col-6"><label class="lbl">Standort</label><input type="text" value="" placeholder="" /></div>
+                  <div class="col-12"><label class="lbl">Wirkungsradius</label><input type="text" value="" placeholder="" /></div>
+
+                  <div class="col-6"><label class="lbl">Zugeordnete Materialien</label><input type="text" value="Søuld Acoustic Mats" /></div>
+                  <div class="col-6"><label class="lbl">Zugeordnete Angebote</label><input type="text" value="" placeholder="" /></div>
+                  <div class="col-6"><label class="lbl">Zugeordnete Bedarfe</label><input type="text" value="" placeholder="" /></div>
+                  <div class="col-6"><label class="lbl">Zugeordnete User</label><input type="text" value="" placeholder="" /></div>
+                </div>
+              </div>
+
+              <div class="fieldset">
+                <div class="legend"><span class="dot b"></span>Variante 3 (TD)</div>
+                <div class="grid">
+                  <div class="col-6"><label class="lbl">Team</label><input type="text" value="" placeholder="" /></div>
+                  <div class="col-6"><label class="lbl">Kontakt</label><input type="text" value="" placeholder="" /></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </details>
+
+        <!-- USER -->
+        <details class="section" id="user" open>
+          <summary class="section-head">
+            <div>
+              <div class="sec-title">SPEZIFISCH FÜR USER</div>
+              <div class="sec-hint">MW: Userprofilfelder + TD: Userprofil/Experten</div>
+            </div>
+            <span class="sec-hint">↕</span>
+          </summary>
+          <div class="sec-body">
+            <div class="cols">
+              <div class="fieldset">
+                <div class="legend"><span class="dot a"></span>Variante 1 (MW)</div>
+                <div class="grid">
+                  <div class="col-6"><label class="lbl">Vorname</label><input type="text" value="" placeholder="" /></div>
+                  <div class="col-6"><label class="lbl">Nachname</label><input type="text" value="" placeholder="" /></div>
+                  <div class="col-6"><label class="lbl">Rolle</label><input type="text" value="" placeholder="" /></div>
+                  <div class="col-6"><label class="lbl">Fachgebiet / Expertise</label><input type="text" value="" placeholder="" /></div>
+                  <div class="col-12"><label class="lbl">Bio</label><textarea placeholder=""></textarea></div>
+                  <div class="col-6"><label class="lbl">Profilbild</label><input type="url" value="" placeholder="https://… (Bild-URL)" /></div>
+                  <div class="col-6"><label class="lbl">E-Mail</label><input type="text" value="" placeholder="" /></div>
+                  <div class="col-6"><label class="lbl">Telefon (optional)</label><input type="text" value="" placeholder="" /></div>
+                  <div class="col-6"><label class="lbl">Zugehöriges Team</label><input type="text" value="" placeholder="" /></div>
+                  <div class="col-6"><label class="lbl">Standort</label><input type="text" value="" placeholder="" /></div>
+                  <div class="col-6">
+                    <label class="lbl">Sichtbarkeit</label>
+                    <select>
+                      <option value="" selected>— auswählen —</option>
+                      <option>öffentlich</option>
+                      <option>Netzwerk</option>
+                      <option>privat</option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+
+              <div class="fieldset">
+                <div class="legend"><span class="dot b"></span>Variante 3 (TD)</div>
+                <div class="grid">
+                  <div class="col-12"><label class="lbl">Userprofil</label><textarea placeholder=""></textarea></div>
+                  <div class="col-12"><label class="lbl">Experten</label><textarea placeholder=""></textarea></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </details>
+
+        <!-- BESTANDTEILE -->
+        <details class="section" id="bestandteile" open>
+          <summary class="section-head">
+            <div>
+              <div class="sec-title">Material Bestandteile</div>
+              <div class="sec-hint">MW: Liste (Glas/Holz/…) als Optionen + TD: Materialbestandteile/Materialmix</div>
+            </div>
+            <span class="sec-hint">↕</span>
+          </summary>
+          <div class="sec-body">
+            <div class="cols">
+              <div class="fieldset">
+                <div class="legend"><span class="dot a"></span>Variante 1 (MW)</div>
+                <div class="grid">
+                  <div class="col-12"><div class="mini">Welche Materialien sind enthalten</div></div>
+                  <div class="col-12">
+                    <div class="rowopts">
+                      <label class="opt"><input type="checkbox" /> Glas</label>
+                      <label class="opt"><input type="checkbox" checked /> Holz</label>
+                      <label class="opt"><input type="checkbox" /> Metall</label>
+                      <label class="opt"><input type="checkbox" /> Kunststoff</label>
+                      <label class="opt"><input type="checkbox" /> Keramik</label>
+                      <label class="opt"><input type="checkbox" /> Papier</label>
+                    </div>
+                    <p class="mini" style="margin-top:8px">Hinweis: Beispielhaft ist „Holz“ aktiviert, weil die Optik holz-/faserähnlich ist; tatsächliche Bestandteile bitte projektspezifisch setzen.</p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="fieldset">
+                <div class="legend"><span class="dot b"></span>Variante 3 (TD)</div>
+                <div class="grid">
+                  <div class="col-12"><label class="lbl">Materialbestandteile</label><textarea>Seegras (Eelgrass); Binder (bi-component fibre)</textarea></div>
+                  <div class="col-12"><label class="lbl">Materialmix</label><textarea>Fasermix (Naturfaser + Binder)</textarea></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </details>
+
+        <!-- TOOLS -->
+        <details class="section" id="tools" open>
+          <summary class="section-head">
+            <div>
+              <div class="sec-title">Erforderliche Tools + Zeitbedarf</div>
+              <div class="sec-hint">MW: Tools + Zeit/Skills, TD: Werkzeuge + Zeitbedarf</div>
+            </div>
+            <span class="sec-hint">↕</span>
+          </summary>
+          <div class="sec-body">
+            <div class="cols">
+              <div class="fieldset">
+                <div class="legend"><span class="dot a"></span>Variante 1 (MW)</div>
+                <div class="grid">
+                  <div class="col-12"><label class="lbl">Welche tools benötigt man um dieses material nachzubauen</label><textarea placeholder=""></textarea></div>
+                  <div class="col-12"><label class="lbl">Welche Zeit und skills</label><textarea placeholder=""></textarea></div>
+                </div>
+              </div>
+
+              <div class="fieldset">
+                <div class="legend"><span class="dot b"></span>Variante 3 (TD)</div>
+                <div class="grid">
+                  <div class="col-12"><label class="lbl">Benötigte Werkzeuge</label><textarea placeholder=""></textarea></div>
+                  <div class="col-12"><label class="lbl">Zeitbedarf</label><input type="text" value="" placeholder="" /></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </details>
+
+        <!-- PROZESS -->
+        <details class="section" id="prozess" open>
+          <summary class="section-head">
+            <div>
+              <div class="sec-title">Schritt für Schritt anleitung</div>
+              <div class="sec-hint">MW: Herstellung, TD: Prozess + DIY</div>
+            </div>
+            <span class="sec-hint">↕</span>
+          </summary>
+          <div class="sec-body">
+            <div class="cols">
+              <div class="fieldset">
+                <div class="legend"><span class="dot a"></span>Variante 1 (MW)</div>
+                <div class="grid">
+                  <div class="col-12"><label class="lbl">Wie wird das Material hergestellt</label><textarea placeholder=""></textarea></div>
+                </div>
+              </div>
+
+              <div class="fieldset">
+                <div class="legend"><span class="dot b"></span>Variante 3 (TD)</div>
+                <div class="grid">
+                  <div class="col-12"><label class="lbl">Herstellungsprozess</label><textarea placeholder=""></textarea></div>
+                  <div class="col-12"><label class="lbl">Do-it-yourself Anleitung</label><textarea placeholder=""></textarea></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </details>
 
         <div class="footer">
-          Vollständige Übernahme aus CSV: keine Felder entfernt, keine Inhalte zusammengekürzt, Zeilenumbrüche beibehalten.<br/>
-          Optionales Styling/Ästhetik: Beispielbild + Textur-Overlay (kannst du im Projekt auch dynamisch aus dem Cover-Feld befüllen).
+          <strong>Wichtig:</strong> Der Spaltenname der ersten CSV-Zeile wird absichtlich nicht angezeigt.
+          <br/>
+          <strong>Logik:</strong> Aufzählungen (z. B. Kategorien/Organisationstyp/Materialbestandteile) → Checkboxen/Selects.
+          Sonst → Textfeld/Textarea. Unbekannte Werte bleiben leer.
         </div>
-      </main>
 
+      </main>
     </div>
   </div>
 </body>
