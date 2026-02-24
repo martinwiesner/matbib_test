@@ -1,461 +1,664 @@
 <!doctype html>
 <html lang="de">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Søuld Acoustic Mats – Materialprofil</title>
-    <style>
-      /* --- Dark-modern, "Tailwind-like" Tokens (standalone, ohne Tailwind) --- */
-      :root{
-        --bg: #0b0f14;
-        --surface: rgba(255,255,255,.06);
-        --surface2: rgba(255,255,255,.09);
-        --border: rgba(255,255,255,.10);
-        --text: rgba(255,255,255,.92);
-        --muted: rgba(255,255,255,.68);
-        --muted2: rgba(255,255,255,.52);
-        --accent: #9ae6b4; /* sea-grass green */
-        --accent2:#f6ad55; /* warm sand */
-        --shadow: 0 18px 40px rgba(0,0,0,.40);
-        --radius: 18px;
-        --radius2: 26px;
-        --max: 1100px;
-      }
-      *{box-sizing:border-box}
-      html,body{height:100%}
-      body{
-        margin:0;
-        font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
-        color:var(--text);
-        background:
-          radial-gradient(1200px 700px at 15% 0%, rgba(154,230,180,.13), transparent 65%),
-          radial-gradient(900px 600px at 85% 12%, rgba(246,173,85,.12), transparent 60%),
-          radial-gradient(800px 600px at 50% 100%, rgba(255,255,255,.06), transparent 60%),
-          var(--bg);
-      }
-      a{color:inherit}
-      .wrap{max-width:var(--max); margin:0 auto; padding:28px 18px 70px;}
-      .row{display:flex; gap:18px; flex-wrap:wrap;}
-      .card{
-        background: linear-gradient(180deg, rgba(255,255,255,.07), rgba(255,255,255,.05));
-        border:1px solid var(--border);
-        border-radius: var(--radius);
-        box-shadow: var(--shadow);
-        overflow:hidden;
-      }
-      .card.pad{padding:18px}
-      .chip{
-        display:inline-flex; align-items:center; gap:8px;
-        padding:6px 10px;
-        border-radius: 999px;
-        border:1px solid var(--border);
-        background: rgba(255,255,255,.06);
-        color: var(--muted);
-        font-size: 12px;
-        letter-spacing: .2px;
-      }
-      .chip .dot{width:8px; height:8px; border-radius:50%;}
-      .dot.a{background:var(--accent)}
-      .dot.b{background:var(--accent2)}
-      .h1{font-size: clamp(26px, 4vw, 44px); line-height:1.08; margin:10px 0 10px;}
-      .h2{font-size: 18px; margin:0 0 10px; letter-spacing:.2px;}
-      .p{color:var(--muted); line-height:1.6; margin:0}
-      .muted{color:var(--muted2)}
-      .divider{height:1px; background:var(--border); margin:16px 0;}
-      .grid{
-        display:grid;
-        grid-template-columns: repeat(12, 1fr);
-        gap:18px;
-      }
-      .col-4{grid-column: span 4;}
-      .col-5{grid-column: span 5;}
-      .col-6{grid-column: span 6;}
-      .col-7{grid-column: span 7;}
-      .col-8{grid-column: span 8;}
-      .col-12{grid-column: span 12;}
-      @media (max-width: 980px){
-        .col-4,.col-5,.col-6,.col-7,.col-8{grid-column: span 12;}
-      }
-      .hero{
-        border-radius: var(--radius2);
-        position:relative;
-        overflow:hidden;
-        border:1px solid var(--border);
-        box-shadow: var(--shadow);
-        background: rgba(255,255,255,.04);
-        min-height: 320px;
-      }
-      .hero .media{
-        position:absolute; inset:0;
-        display:grid;
-        grid-template-columns: 1.2fr .8fr;
-      }
-      .hero img{
-        width:100%; height:100%; object-fit:cover; display:block;
-        filter: saturate(0.95) contrast(1.02);
-      }
-      .hero .texture{
-        mix-blend-mode: overlay;
-        opacity:.22;
-      }
-      .hero::after{
-        content:"";
-        position:absolute; inset:0;
-        background:
-          linear-gradient(90deg, rgba(11,15,20,.25), rgba(11,15,20,.88) 62%),
-          linear-gradient(180deg, rgba(11,15,20,.10), rgba(11,15,20,.70));
-        pointer-events:none;
-      }
-      .hero .content{
-        position:relative;
-        padding:22px 22px 20px;
-        max-width: 680px;
-      }
-      .kpis{
-        display:grid;
-        grid-template-columns: repeat(12, 1fr);
-        gap:12px;
-        margin-top:14px;
-      }
-      .kpi{
-        grid-column: span 4;
-        padding:12px 12px;
-        border-radius: 14px;
-        border:1px solid var(--border);
-        background: rgba(255,255,255,.06);
-      }
-      @media (max-width: 980px){ .kpi{grid-column:span 6;} }
-      @media (max-width: 520px){ .kpi{grid-column:span 12;} }
-      .kpi .label{font-size:12px; color:var(--muted2); margin-bottom:6px;}
-      .kpi .value{font-size:14px; color:var(--text); letter-spacing:.2px;}
-      .table{
-        width:100%;
-        border-collapse: collapse;
-        overflow:hidden;
-        border-radius: 14px;
-        border:1px solid var(--border);
-        background: rgba(255,255,255,.04);
-      }
-      .table th,.table td{
-        text-align:left;
-        padding:10px 12px;
-        border-bottom:1px solid rgba(255,255,255,.07);
-        vertical-align:top;
-      }
-      .table th{
-        font-size:12px;
-        color:var(--muted2);
-        font-weight:600;
-        letter-spacing:.25px;
-        background: rgba(255,255,255,.05);
-      }
-      .table td{color:var(--muted); font-size:13px; line-height:1.45;}
-      .table tr:last-child td{border-bottom:none;}
-      .badge{
-        display:inline-flex;
-        padding:6px 10px;
-        border-radius:999px;
-        font-size:12px;
-        border:1px solid rgba(154,230,180,.35);
-        background: rgba(154,230,180,.10);
-        color: rgba(224,255,238,.95);
-      }
-      .badge.warm{
-        border-color: rgba(246,173,85,.35);
-        background: rgba(246,173,85,.10);
-        color: rgba(255,236,215,.95);
-      }
-      .mini{
-        font-size:12px;
-        color:var(--muted2);
-        line-height:1.55;
-      }
-      .gallery{
-        display:grid;
-        grid-template-columns: 1fr 1fr;
-        gap:12px;
-      }
-      @media (max-width: 720px){ .gallery{grid-template-columns: 1fr;} }
-      .imgbox{
-        border-radius: 16px;
-        overflow:hidden;
-        border:1px solid var(--border);
-        background: rgba(255,255,255,.03);
-      }
-      .imgbox img{width:100%; height:100%; object-fit:cover; display:block;}
-      .footer{
-        margin-top:26px;
-        padding:14px 16px;
-        border-radius: 16px;
-        border:1px solid var(--border);
-        background: rgba(255,255,255,.04);
-        color: var(--muted2);
-        font-size:12px;
-        line-height:1.6;
-      }
-      .pillrow{display:flex; flex-wrap:wrap; gap:8px; margin-top:10px;}
-      .pill{
-        padding:7px 10px;
-        border-radius: 999px;
-        background: rgba(255,255,255,.05);
-        border:1px solid var(--border);
-        font-size:12px;
-        color:var(--muted);
-      }
-    </style>
-  </head>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Material-Karte – CSV vollständig</title>
+  <style>
+    :root{
+      --bg:#0b0f14;
+      --surface:rgba(255,255,255,.06);
+      --surface2:rgba(255,255,255,.09);
+      --border:rgba(255,255,255,.10);
+      --text:rgba(255,255,255,.92);
+      --muted:rgba(255,255,255,.68);
+      --muted2:rgba(255,255,255,.52);
+      --accent:#9ae6b4;
+      --accent2:#f6ad55;
+      --shadow:0 18px 40px rgba(0,0,0,.40);
+      --radius:18px;
+      --radius2:26px;
+      --max:1180px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+      color:var(--text);
+      background:
+        radial-gradient(1200px 700px at 15% 0%, rgba(154,230,180,.13), transparent 65%),
+        radial-gradient(900px 600px at 85% 12%, rgba(246,173,85,.12), transparent 60%),
+        radial-gradient(800px 600px at 50% 100%, rgba(255,255,255,.06), transparent 60%),
+        var(--bg);
+    }
+    a{color:inherit; text-decoration:none}
+    a:hover{text-decoration:underline}
+    code{font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace; font-size:.95em}
+    .wrap{max-width:var(--max); margin:0 auto; padding:26px 18px 70px;}
+    .card{
+      background: linear-gradient(180deg, rgba(255,255,255,.07), rgba(255,255,255,.05));
+      border:1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow:hidden;
+    }
+    .pad{padding:16px}
+    .chip{
+      display:inline-flex; align-items:center; gap:8px;
+      padding:6px 10px;
+      border-radius:999px;
+      border:1px solid var(--border);
+      background: rgba(255,255,255,.06);
+      color: var(--muted);
+      font-size: 12px;
+      letter-spacing: .2px;
+    }
+    .dot{width:8px; height:8px; border-radius:50%;}
+    .dot.a{background:var(--accent)}
+    .dot.b{background:var(--accent2)}
+    .h1{font-size: clamp(26px, 4vw, 44px); line-height:1.08; margin:10px 0 10px;}
+    .h2{font-size: 16px; margin:0; letter-spacing:.2px;}
+    .p{color:var(--muted); line-height:1.6; margin:0}
+    .muted{color:var(--muted2)}
+    .divider{height:1px; background:var(--border); margin:14px 0;}
+    .hero{
+      border-radius: var(--radius2);
+      position:relative;
+      overflow:hidden;
+      border:1px solid var(--border);
+      box-shadow: var(--shadow);
+      background: rgba(255,255,255,.04);
+      min-height: 290px;
+    }
+    .hero .media{position:absolute; inset:0; display:grid; grid-template-columns: 1.2fr .8fr;}
+    .hero img{width:100%; height:100%; object-fit:cover; display:block; filter:saturate(.95) contrast(1.02);}
+    .hero .texture{mix-blend-mode: overlay; opacity:.22;}
+    .hero::after{
+      content:"";
+      position:absolute; inset:0;
+      background:
+        linear-gradient(90deg, rgba(11,15,20,.22), rgba(11,15,20,.90) 62%),
+        linear-gradient(180deg, rgba(11,15,20,.10), rgba(11,15,20,.70));
+      pointer-events:none;
+    }
+    .hero .content{position:relative; padding:20px 20px 18px; max-width:720px;}
+    .layout{display:grid; grid-template-columns: 280px 1fr; gap:18px; margin-top:18px;}
+    @media (max-width: 980px){ .layout{grid-template-columns: 1fr;} }
+    .nav{position:sticky; top:14px; align-self:start;}
+    @media (max-width: 980px){ .nav{position:relative; top:auto;} }
+    .nav a{
+      display:block;
+      padding:10px 10px;
+      border-radius: 12px;
+      border:1px solid rgba(255,255,255,.07);
+      background: rgba(255,255,255,.04);
+      color: var(--muted);
+      margin-bottom:8px;
+    }
+    .nav a:hover{background: rgba(255,255,255,.06); color: var(--text);}
+    .section{margin-bottom:16px;}
+    .section-head{display:flex; align-items:center; justify-content:space-between; margin-bottom:10px; padding:0 2px;}
+    .top{font-size:12px; color:var(--muted2); padding:6px 10px; border-radius:999px; border:1px solid rgba(255,255,255,.08); background: rgba(255,255,255,.03);}
+    .cols{display:grid; grid-template-columns: 1fr 1fr; gap:12px;}
+    @media (max-width: 980px){ .cols{grid-template-columns: 1fr;} }
+    .subhead{display:flex; justify-content:flex-start; margin-bottom:10px;}
+    .content{color:var(--muted); line-height:1.55; font-size:13px;}
+    .pre{white-space: pre-wrap;}
+    .footer{
+      margin-top:18px;
+      padding:14px 16px;
+      border-radius: 16px;
+      border:1px solid var(--border);
+      background: rgba(255,255,255,.04);
+      color: var(--muted2);
+      font-size:12px;
+      line-height:1.6;
+    }
+  </style>
+</head>
 
-  <body>
-    <div class="wrap">
+<body>
+  <div class="wrap" id="top">
 
-      <!-- HERO -->
-      <section class="hero" aria-label="Material Hero">
-        <div class="media" aria-hidden="true">
-          <!-- Cover-Bild: Produkt -->
-          <img src="Sould-Performance-Acoustic-Mats-Eelgrass-1150x1500px-04.jpg" alt="Søuld Acoustic Mats – Produktfoto" />
-          <!-- Texture-Overlay -->
-          <img class="texture" src="Sould_Texture_Brown_600x1100_D-scaled.jpeg" alt="" />
-        </div>
-
-        <div class="content">
-          <span class="chip"><span class="dot a"></span>Ressource • Akustik • Biobasiert</span>
-          <h1 class="h1">Søuld Acoustic Mats</h1>
-          <p class="p">
-            Akustikmatten für Innenwände und Decken: natürliche Haptik, feuchteregulierend, langlebig – mit subtiler
-            „Wind-und-Meer“-Anmutung und warmen Naturtönen.
-          </p>
-
-          <div class="kpis">
-            <div class="kpi">
-              <div class="label">Anwendung</div>
-              <div class="value">Innenwand / Decke</div>
-            </div>
-            <div class="kpi">
-              <div class="label">Standardformat</div>
-              <div class="value">600 × 1100 mm</div>
-            </div>
-            <div class="kpi">
-              <div class="label">Materialbasis</div>
-              <div class="value">Seegras (Eelgrass)</div>
-            </div>
-          </div>
-
-          <div class="pillrow" aria-label="Badges">
-            <span class="badge">Cradle to Cradle Certified® Gold</span>
-            <span class="badge">Material Health™ Platinum</span>
-            <span class="badge warm">EPD verfügbar</span>
-          </div>
-        </div>
-      </section>
-
-      <!-- MAIN GRID -->
-      <section class="grid" style="margin-top:18px">
-
-        <!-- Overview -->
-        <div class="card pad col-7">
-          <h2 class="h2">Kurzprofil</h2>
-          <p class="p">
-            Die Matten bestehen aus einem natürlichen Fasermix auf Seegras-Basis. Als Naturmaterial können geringfügige
-            Abweichungen in Farbe, Struktur, Feuchtegehalt und Maßen auftreten – die Oberfläche altert unter UV-Licht
-            natürlich. Unbehandelte Lieferung (ohne zusätzliche Färbung/Sealing) erhält Optik, Haptik und Geruch.
-          </p>
-          <div class="divider"></div>
-          <p class="mini">
-            Hinweis: Für gleichmäßiges Erscheinungsbild empfiehlt sich die Montage aus derselben Palette/Charge.
-          </p>
-        </div>
-
-        <!-- Gallery -->
-        <div class="card pad col-5">
-          <h2 class="h2">Material-Ästhetik</h2>
-          <p class="p">
-            Muted greens &amp; warm browns – „organisch, ruhig, textil“ mit sichtbarer Faserstruktur.
-          </p>
-          <div style="height:12px"></div>
-          <div class="gallery">
-            <div class="imgbox">
-              <img src="Sould_Texture_Brown_600x1100_D-scaled.jpeg" alt="Søuld Oberfläche – Textur" />
-            </div>
-            <div class="imgbox">
-              <img src="Sould-Performance-Acoustic-Mats-Eelgrass-1150x1500px-04.jpg" alt="Søuld Matten – Anwendung/Visual" />
-            </div>
-          </div>
-        </div>
-
-        <!-- Variants -->
-        <div class="card pad col-12">
-          <h2 class="h2">Varianten (duplikatfrei zusammengeführt)</h2>
-          <table class="table" role="table" aria-label="Variantenübersicht">
-            <thead>
-              <tr>
-                <th style="width:22%">Variante</th>
-                <th style="width:26%">Aufbau / Inhaltsstoffe</th>
-                <th style="width:18%">Dicke / Dichte</th>
-                <th style="width:18%">Montage</th>
-                <th style="width:16%">Akustik (typ.)</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td>
-                  <div style="display:flex; flex-direction:column; gap:6px;">
-                    <div style="color:var(--text); font-weight:600;">Acoustic Mats FR</div>
-                    <div class="muted">flammschutz</div>
-                  </div>
-                </td>
-                <td>
-                  Seegras (Eelgrass) + bi-component fibre (Binder) + Flammschutz (z. B. Burnblock) <span class="muted">(je nach Ausführung)</span>
-                </td>
-                <td>
-                  35 mm • ca. 137 kg/m³
-                </td>
-                <td>
-                  Kleben oder Schrauben (Wand/Decke)
-                </td>
-                <td>
-                  aw ≈ 0,85–0,95 <span class="muted">(je nach Luftspalt)</span>
-                </td>
-              </tr>
-              <tr>
-                <td>
-                  <div style="display:flex; flex-direction:column; gap:6px;">
-                    <div style="color:var(--text); font-weight:600;">Acoustic Mats</div>
-                    <div class="muted">ohne Flammschutz</div>
-                  </div>
-                </td>
-                <td>
-                  Seegras (Eelgrass) + bi-component fibre (Binder)
-                </td>
-                <td>
-                  40 mm • ca. 120 kg/m³
-                </td>
-                <td>
-                  Kleben, Schrauben oder mechanische Fixierung
-                </td>
-                <td>
-                  aw ≈ 0,95 <span class="muted">(direkt montiert)</span>
-                </td>
-              </tr>
-            </tbody>
-          </table>
-
-          <div class="divider"></div>
-
-          <div class="row">
-            <div class="card pad" style="flex:1; min-width:280px; box-shadow:none;">
-              <h3 class="h2" style="margin-bottom:6px;">Abmessungen &amp; Toleranzen</h3>
-              <p class="p">
-                Standard: 600 × 1100 mm (weitere Breiten/Längen möglich). Naturmaterial: dimensionsbedingte Schwankungen je nach
-                Luftfeuchte/Temperatur sind normal.
-              </p>
-            </div>
-
-            <div class="card pad" style="flex:1; min-width:280px; box-shadow:none;">
-              <h3 class="h2" style="margin-bottom:6px;">Geruch &amp; Oberfläche</h3>
-              <p class="p">
-                Unbehandelt geliefert – bewahrt die natürliche Oberfläche. Leichter Meeresduft (insbesondere frisch geschnitten),
-                der mit der Zeit abnimmt.
-              </p>
-            </div>
-          </div>
-        </div>
-
-        <!-- Sustainability -->
-        <div class="card pad col-6">
-          <h2 class="h2">Nachhaltigkeit &amp; Kreislauf</h2>
-          <p class="p">
-            Zertifizierungen: Cradle to Cradle Certified® Gold und Material Health Certificate™ Platinum. Die Produkte sind
-            als recyclingfähig angegeben und werden in Dänemark produziert.  [oai_citation:0‡Sould_DataSheets_2025.pdf](sediment://file_000000007edc720aba57f0f321ea66c4)
-          </p>
-          <div class="divider"></div>
-          <p class="p">
-            EPD: Für 1 kg deklarierte Einheit liegen LCA-Ergebnisse nach EN 15804 vor (Cradle-to-gate inkl. Module C1–C4 und D).  [oai_citation:1‡md-21034-en_rev1.pdf](sediment://file_00000000bbac7246bb19b1891954e49a)
-          </p>
-          <div style="height:10px"></div>
-          <table class="table" aria-label="EPD Auszug (indikativ)">
-            <thead>
-              <tr>
-                <th>Indikator</th>
-                <th>Einheit</th>
-                <th>FR (A1–A3)</th>
-                <th>Non-FR (A1–A3)</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td>GWP-total</td>
-                <td>kg CO₂e / kg</td>
-                <td>≈ -0,364</td>
-                <td>≈ -0,747</td>
-              </tr>
-              <tr>
-                <td>Dichte (Referenz)</td>
-                <td>kg/m³</td>
-                <td>137</td>
-                <td class="muted">~120 (Datenblatt)</td>
-              </tr>
-            </tbody>
-          </table>
-          <p class="mini" style="margin-top:10px">
-            Werte aus EPD/Datenblatt übernommen; für projektspezifische Bilanzierung bitte die vollständigen Dokumente nutzen.  [oai_citation:2‡md-21034-en_rev1.pdf](sediment://file_00000000bbac7246bb19b1891954e49a)  [oai_citation:3‡Sould_DataSheets_2025.pdf](sediment://file_000000007edc720aba57f0f321ea66c4)
-          </p>
-        </div>
-
-        <!-- Compliance & Indoor -->
-        <div class="card pad col-6">
-          <h2 class="h2">Gesundheit, Standards &amp; Einsatz</h2>
-          <p class="p">
-            Innenanwendung: Wand-/Deckenbekleidung, Befestigung via Kleber/Schrauben oder mechanisch (je nach Variante).
-            Akustikprüfung u. a. nach ISO 354 / ISO 11654 (je nach Produkt).  [oai_citation:4‡Sould_DataSheets_2025.pdf](sediment://file_000000007edc720aba57f0f321ea66c4)
-          </p>
-          <div class="divider"></div>
-
-          <table class="table" aria-label="Standards & Labels">
-            <thead>
-              <tr>
-                <th style="width:40%">Bereich</th>
-                <th>Angabe (Auszug)</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td>CE / EAD</td>
-                <td>EAD 040005-00-1201 (pflanzliche/ tierische Faser-Dämm/ Akustikprodukte)  [oai_citation:5‡Sould_DataSheets_2025.pdf](sediment://file_000000007edc720aba57f0f321ea66c4)</td>
-              </tr>
-              <tr>
-                <td>Indoor Climate (DICL)</td>
-                <td>TVOC / Formaldehyd / Partikel etc. als „Pass/Low“ ausgewiesen (datenblattbasiert)  [oai_citation:6‡Sould_DataSheets_2025.pdf](sediment://file_000000007edc720aba57f0f321ea66c4)</td>
-              </tr>
-              <tr>
-                <td>Fire (FR)</td>
-                <td>Reaktion auf Feuer nach EN 13501-1 (FR-Ausführung)  [oai_citation:7‡Sould_DataSheets_2025.pdf](sediment://file_000000007edc720aba57f0f321ea66c4)</td>
-              </tr>
-              <tr>
-                <td>End-of-life (EPD)</td>
-                <td>EPD-Szenario: nach Nutzung vollständige energetische Verwertung (Incineration) in DK-Szenario  [oai_citation:8‡md-21034-en_rev1.pdf](sediment://file_00000000bbac7246bb19b1891954e49a)</td>
-              </tr>
-            </tbody>
-          </table>
-
-          <div class="divider"></div>
-          <div class="pillrow" aria-label="Tags">
-            <span class="pill">Akustikabsorber</span>
-            <span class="pill">Feuchteregulierend</span>
-            <span class="pill">Biogen / Naturfaser</span>
-            <span class="pill">Unbehandelte Oberfläche</span>
-            <span class="pill">Innenausbau</span>
-          </div>
-        </div>
-
-      </section>
-
-      <div class="footer">
-        <strong style="color:var(--text)">Integration in euer Projekt:</strong>
-        Diese Seite ist als „inline HTML“ gedacht (z. B. für ein Detail-Modal / Preview). Du kannst die <code>src</code>-Pfade
-        der Bilder direkt auf eure Asset-URLs umbiegen oder via Build-Pipeline ersetzen.
-        <br /><br />
-        Quellenbasis (duplikatfrei zusammengeführt): Materialdatenblatt &amp; EPD-Auszug.  [oai_citation:9‡Sould_DataSheets_2025.pdf](sediment://file_000000007edc720aba57f0f321ea66c4)  [oai_citation:10‡md-21034-en_rev1.pdf](sediment://file_00000000bbac7246bb19b1891954e49a)  [oai_citation:11‡md-21034-en_rev1-epd-appendix-a1-results.pdf](sediment://file_00000000967c72468aa8aac729c7fceb)
+    <section class="hero" aria-label="Materialkarte Header">
+      <div class="media" aria-hidden="true">
+        <!-- optional: Beispielmaterial Cover -->
+        <img src="Sould-Performance-Acoustic-Mats-Eelgrass-1150x1500px-04.jpg" alt="Beispielmaterial – Cover" />
+        <!-- optional: Textur -->
+        <img class="texture" src="Sould_Texture_Brown_600x1100_D-scaled.jpeg" alt="" />
       </div>
+      <div class="content">
+        <span class="chip"><span class="dot a"></span>CSV → UI • vollständig (nichts ausgelassen)</span>
+        <h1 class="h1">Material-Karte (aus CSV)</h1>
+        <p class="p">
+          Die folgenden Bereiche sind <strong>1:1</strong> aus der CSV übernommen und als schicke Inline-HTML Seite dargestellt.
+          Inhalte bleiben inklusive Zeilenumbrüchen erhalten.
+        </p>
+        <div class="divider"></div>
+        <p class="p muted">
+          Quelle: <code>AP-3.1_Materialien für den Kreislauf-2.csv</code> (Titelzeile „Aufbau Material-Karte“ + Tabelle mit 2 Varianten)
+        </p>
+      </div>
+    </section>
+
+    <div class="layout">
+
+      <aside class="nav card pad" aria-label="Navigation">
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:10px;">
+          <div class="h2">Abschnitte</div>
+          <span class="chip" title="Quelle">AP-3.1…csv</span>
+        </div>
+
+        <a href="#sec-1">Cover-Image</a>
+        <a href="#sec-2">Basis-Informationen</a>
+        <a href="#sec-3">Material-Eigenschaften</a>
+        <a href="#sec-4">Nachhaltigkeits- und Kreislaufwerte</a>
+        <a href="#sec-5">Zertifizierungen / Standards</a>
+        <a href="#sec-6">Verwertungs-/ Entsorgungsempfehlungen</a>
+        <a href="#sec-7">Grenzen der Anwendung</a>
+        <a href="#sec-8">Wirtschaftliche Angaben</a>
+        <a href="#sec-9">Rechtliches und Dokumentation</a>
+        <a href="#sec-10">SPEZIFISCH FÜR TEAMS</a>
+        <a href="#sec-11">SPEZIFISCH FÜR USER</a>
+        <a href="#sec-12">Material Bestandteile</a>
+        <a href="#sec-13">Erforderliche Tools + Zeitbedarf</a>
+        <a href="#sec-14">Schritt für Schritt anleitung</a>
+      </aside>
+
+      <main>
+
+        <!-- 1 -->
+        <section class="section" id="sec-1">
+          <div class="section-head">
+            <h2 class="h2">Cover-Image</h2>
+            <a class="top" href="#top">↑</a>
+          </div>
+          <div class="cols">
+            <article class="card pad">
+              <div class="subhead">
+                <span class="chip"><span class="dot a"></span>Variante 1 (MW)</span>
+              </div>
+              <div class="content pre">Kategorie (Material, Projekt)
+Titel
+Menge (Stück, kg) 
+Standort
+(Bild)</div>
+            </article>
+            <article class="card pad">
+              <div class="subhead">
+                <span class="chip"><span class="dot b"></span>Variante 3 (TD)</span>
+              </div>
+              <div class="content pre">Name
+Materialkategorie</div>
+            </article>
+          </div>
+        </section>
+
+        <!-- 2 -->
+        <section class="section" id="sec-2">
+          <div class="section-head">
+            <h2 class="h2">Basis-Informationen</h2>
+            <a class="top" href="#top">↑</a>
+          </div>
+          <div class="cols">
+            <article class="card pad">
+              <div class="subhead">
+                <span class="chip"><span class="dot a"></span>Variante 1 (MW)</span>
+              </div>
+              <div class="content pre">Identifikation
+Identifier-Nr. (automatisch vergeben, UUID)
+Version
+Erstellungsdatum
+Letzte Aktualisierung
+
+Klassifikation (als Tags BZW. CHECKBOXEN)
+Kategorie
+Material 
+Materialangebot
+Materialbedarf
+Halbzeug Baustoff
+Rohstoff
+Projekt
+
+
+Titel & Beschreibung
+Titel
+Kurzbeschreibung
+Ausführliche Beschreibung
+Schlagwörter / Tags
+
+optionales Materialangebot
+Menge
+Einheit (kg, t, m³, Stück, kWh etc.)
+Mindestabnahmemenge
+Verfügbarkeit
+sofort
+ab Datum
+Zeitraum
+
+Gegenwert (Tausch, Kostenlose Abgabe, Entleihe, Verhandlungsbasis, fixer Preis)
+
+
+Standort
+Adresse
+PLZ
+Stadt
+Land
+Geokoordinaten (Lat / Lng)
+Radius für Umkreissuche
+Mobil / transportfähig (Ja/Nein)
+
+Zugehörigkeit
+Team (Relation)
+Ansprechpartner (User)
+Zugehöriges Projekt</div>
+            </article>
+            <article class="card pad">
+              <div class="subhead">
+                <span class="chip"><span class="dot b"></span>Variante 3 (TD)</span>
+              </div>
+              <div class="content pre">Material-Typ
+Zusammensetzung (bspw. Zellulose, Lignin, Silikat)
+Menge
+Zustand
+Location</div>
+            </article>
+          </div>
+        </section>
+
+        <!-- 3 -->
+        <section class="section" id="sec-3">
+          <div class="section-head">
+            <h2 class="h2">Material-Eigenschaften</h2>
+            <a class="top" href="#top">↑</a>
+          </div>
+          <div class="cols">
+            <article class="card pad">
+              <div class="subhead">
+                <span class="chip"><span class="dot a"></span>Variante 1 (MW)</span>
+              </div>
+              <div class="content pre">Physikalische Eigenschaften
+Materialzusammensetzung
+Dichte
+Gewicht
+Abmessungen
+Zustand (neu, gebraucht, beschädigt, geprüft)
+Farbe
+Form
+
+Technische Eigenschaften
+Druckfestigkeit
+Zugfestigkeit
+Wärmeleitfähigkeit
+Brandschutzinfos
+
+Chemische Eigenschaften
+Recyclinganteil (%)
+VOC-Werte
+
+Herkunft
+Primärquelle
+Sekundärquelle (Rückbau, Überschuss, Restposten)
+Baujahr (bei Bauteilen)
+Vorherige Nutzung</div>
+            </article>
+            <article class="card pad">
+              <div class="subhead">
+                <span class="chip"><span class="dot b"></span>Variante 3 (TD)</span>
+              </div>
+              <div class="content pre">materialspezifische physikalische/chemische Eigenschaften</div>
+            </article>
+          </div>
+        </section>
+
+        <!-- 4 -->
+        <section class="section" id="sec-4">
+          <div class="section-head">
+            <h2 class="h2">Nachhaltigkeits- und Kreislaufwerte</h2>
+            <a class="top" href="#top">↑</a>
+          </div>
+          <div class="cols">
+            <article class="card pad">
+              <div class="subhead">
+                <span class="chip"><span class="dot a"></span>Variante 1 (MW)</span>
+              </div>
+              <div class="content pre">Ökobilanz
+GWP total (kg CO₂e)
+GWP für verschiedene Entsorgungsarten
+
+
+
+
+Kreislaufparameter
+Rezyklierbarkeit (%)
+Wiederverwendbarkeit
+Sortenreinheit</div>
+            </article>
+            <article class="card pad">
+              <div class="subhead">
+                <span class="chip"><span class="dot b"></span>Variante 3 (TD)</span>
+              </div>
+              <div class="content pre">Kreislauf-Score
+X CO₂ Emissionen eingespart
+Ressourcen-Effizienz
+LCA
+X Liter Wasser eingespart
+Biodiversität +12pt</div>
+            </article>
+          </div>
+        </section>
+
+        <!-- 5 -->
+        <section class="section" id="sec-5">
+          <div class="section-head">
+            <h2 class="h2">Zertifizierungen / Standards</h2>
+            <a class="top" href="#top">↑</a>
+          </div>
+          <div class="cols">
+            <article class="card pad">
+              <div class="subhead">
+                <span class="chip"><span class="dot a"></span>Variante 1 (MW)</span>
+              </div>
+              <div class="content pre">CE-Kennzeichnung
+DIN-Norm
+ISO-Norm
+Umweltproduktdeklaration (EPD)
+Cradle-to-Cradle
+FSC / PEFC
+DGNB-Relevanz
+Sonstige Zertifikate (Freitext)</div>
+            </article>
+            <article class="card pad">
+              <div class="subhead">
+                <span class="chip"><span class="dot b"></span>Variante 3 (TD)</span>
+              </div>
+              <div class="content pre">Zertifikate / Labels</div>
+            </article>
+          </div>
+        </section>
+
+        <!-- 6 -->
+        <section class="section" id="sec-6">
+          <div class="section-head">
+            <h2 class="h2">Verwertungs-/ Entsorgungsempfehlungen</h2>
+            <a class="top" href="#top">↑</a>
+          </div>
+          <div class="cols">
+            <article class="card pad">
+              <div class="subhead">
+                <span class="chip"><span class="dot a"></span>Variante 1 (MW)</span>
+              </div>
+              <div class="content pre">Wiederverwendung empfohlen
+Upcycling-Möglichkeiten
+Recyclingweg
+Entsorgungsart
+Abfallschlüsselnummer
+Gefahrenhinweise</div>
+            </article>
+            <article class="card pad">
+              <div class="subhead">
+                <span class="chip"><span class="dot b"></span>Variante 3 (TD)</span>
+              </div>
+              <div class="content pre">Einsatzmöglichkeiten
+Vermeidung von Verschwendung
+Recycling / Wiederverwendung</div>
+            </article>
+          </div>
+        </section>
+
+        <!-- 7 -->
+        <section class="section" id="sec-7">
+          <div class="section-head">
+            <h2 class="h2">Grenzen der Anwendung</h2>
+            <a class="top" href="#top">↑</a>
+          </div>
+          <div class="cols">
+            <article class="card pad">
+              <div class="subhead">
+                <span class="chip"><span class="dot a"></span>Variante 1 (MW)</span>
+              </div>
+              <div class="content pre">Einsatzgrenzen (Innen/Außen)
+Temperaturbereich
+Feuchteempfindlichkeit
+Mechanische Belastbarkeit
+Brandschutz</div>
+            </article>
+            <article class="card pad">
+              <div class="subhead">
+                <span class="chip"><span class="dot b"></span>Variante 3 (TD)</span>
+              </div>
+              <div class="content pre">Grenzen des Materials</div>
+            </article>
+          </div>
+        </section>
+
+        <!-- 8 -->
+        <section class="section" id="sec-8">
+          <div class="section-head">
+            <h2 class="h2">Wirtschaftliche Angaben</h2>
+            <a class="top" href="#top">↑</a>
+          </div>
+          <div class="cols">
+            <article class="card pad">
+              <div class="subhead">
+                <span class="chip"><span class="dot a"></span>Variante 1 (MW)</span>
+              </div>
+              <div class="content pre">Preis
+Währung
+Preis pro Einheit
+Verhandelbar (Ja/Nein)
+Kostenlos / Spende
+
+Transaktionsoptionen
+Verkauf
+Vermietung
+Leasing
+Tausch
+Kooperation
+
+Logistik
+Selbstabholung
+Lieferung möglich
+Transportkosten
+Verpackungstyp</div>
+            </article>
+            <article class="card pad">
+              <div class="subhead">
+                <span class="chip"><span class="dot b"></span>Variante 3 (TD)</span>
+              </div>
+              <div class="content pre">Preis</div>
+            </article>
+          </div>
+        </section>
+
+        <!-- 9 -->
+        <section class="section" id="sec-9">
+          <div class="section-head">
+            <h2 class="h2">Rechtliches und Dokumentation</h2>
+            <a class="top" href="#top">↑</a>
+          </div>
+          <div class="cols">
+            <article class="card pad">
+              <div class="subhead">
+                <span class="chip"><span class="dot a"></span>Variante 1 (MW)</span>
+              </div>
+              <div class="content pre">Eigentumsnachweis
+Sicherheitsdatenblatt
+Prüfbericht
+Garantie
+Haftungsausschluss
+Lizenztyp (Open Material / Proprietär)</div>
+            </article>
+            <article class="card pad">
+              <div class="subhead">
+                <span class="chip"><span class="dot b"></span>Variante 3 (TD)</span>
+              </div>
+              <div class="content pre">Vorschriften und Normen
+Offene Dokumentation</div>
+            </article>
+          </div>
+        </section>
+
+        <!-- 10 -->
+        <section class="section" id="sec-10">
+          <div class="section-head">
+            <h2 class="h2">SPEZIFISCH FÜR TEAMS</h2>
+            <a class="top" href="#top">↑</a>
+          </div>
+          <div class="cols">
+            <article class="card pad">
+              <div class="subhead">
+                <span class="chip"><span class="dot a"></span>Variante 1 (MW)</span>
+              </div>
+              <div class="content pre">Teamname
+Organisationstyp
+Unternehmen
+Initiative
+Kommune
+Privatperson
+Forschungseinrichtung
+Beschreibung
+Expertise-Felder
+Gründungsjahr
+Mitarbeiteranzahl
+Website
+Social Media
+Logo
+Standort
+Wirkungsradius
+Zugeordnete Materialien
+Zugeordnete Angebote
+Zugeordnete Bedarfe
+Zugeordnete User</div>
+            </article>
+            <article class="card pad">
+              <div class="subhead">
+                <span class="chip"><span class="dot b"></span>Variante 3 (TD)</span>
+              </div>
+              <div class="content pre">Team
+Kontakt</div>
+            </article>
+          </div>
+        </section>
+
+        <!-- 11 -->
+        <section class="section" id="sec-11">
+          <div class="section-head">
+            <h2 class="h2">SPEZIFISCH FÜR USER</h2>
+            <a class="top" href="#top">↑</a>
+          </div>
+          <div class="cols">
+            <article class="card pad">
+              <div class="subhead">
+                <span class="chip"><span class="dot a"></span>Variante 1 (MW)</span>
+              </div>
+              <div class="content pre">Vorname
+Nachname
+Rolle
+Fachgebiet / Expertise
+Bio
+Profilbild
+E-Mail
+Telefon (optional)
+Zugehöriges Team
+Standort
+Sichtbarkeit</div>
+            </article>
+            <article class="card pad">
+              <div class="subhead">
+                <span class="chip"><span class="dot b"></span>Variante 3 (TD)</span>
+              </div>
+              <div class="content pre">Userprofil
+Experten</div>
+            </article>
+          </div>
+        </section>
+
+        <!-- 12 -->
+        <section class="section" id="sec-12">
+          <div class="section-head">
+            <h2 class="h2">Material Bestandteile</h2>
+            <a class="top" href="#top">↑</a>
+          </div>
+          <div class="cols">
+            <article class="card pad">
+              <div class="subhead">
+                <span class="chip"><span class="dot a"></span>Variante 1 (MW)</span>
+              </div>
+              <div class="content pre">Welche Materialien sind enthalten
+z.B. 
+Glas
+Holz
+Metall
+Kunststoff
+Keramik
+Papier</div>
+            </article>
+            <article class="card pad">
+              <div class="subhead">
+                <span class="chip"><span class="dot b"></span>Variante 3 (TD)</span>
+              </div>
+              <div class="content pre">Materialbestandteile
+Materialmix</div>
+            </article>
+          </div>
+        </section>
+
+        <!-- 13 -->
+        <section class="section" id="sec-13">
+          <div class="section-head">
+            <h2 class="h2">Erforderliche Tools + Zeitbedarf</h2>
+            <a class="top" href="#top">↑</a>
+          </div>
+          <div class="cols">
+            <article class="card pad">
+              <div class="subhead">
+                <span class="chip"><span class="dot a"></span>Variante 1 (MW)</span>
+              </div>
+              <div class="content pre">Welche tools benötigt man um dieses material nachzubauen
+Welche Zeit und skills</div>
+            </article>
+            <article class="card pad">
+              <div class="subhead">
+                <span class="chip"><span class="dot b"></span>Variante 3 (TD)</span>
+              </div>
+              <div class="content pre">Benötigte Werkzeuge
+Zeitbedarf</div>
+            </article>
+          </div>
+        </section>
+
+        <!-- 14 -->
+        <section class="section" id="sec-14">
+          <div class="section-head">
+            <h2 class="h2">Schritt für Schritt anleitung</h2>
+            <a class="top" href="#top">↑</a>
+          </div>
+          <div class="cols">
+            <article class="card pad">
+              <div class="subhead">
+                <span class="chip"><span class="dot a"></span>Variante 1 (MW)</span>
+              </div>
+              <div class="content pre">Wie wird das Material hergestellt</div>
+            </article>
+            <article class="card pad">
+              <div class="subhead">
+                <span class="chip"><span class="dot b"></span>Variante 3 (TD)</span>
+              </div>
+              <div class="content pre">Herstellungsprozess
+Do-it-yourself Anleitung</div>
+            </article>
+          </div>
+        </section>
+
+        <div class="footer">
+          Vollständige Übernahme aus CSV: keine Felder entfernt, keine Inhalte zusammengekürzt, Zeilenumbrüche beibehalten.<br/>
+          Optionales Styling/Ästhetik: Beispielbild + Textur-Overlay (kannst du im Projekt auch dynamisch aus dem Cover-Feld befüllen).
+        </div>
+      </main>
+
     </div>
-  </body>
+  </div>
+</body>
 </html>
